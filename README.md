@@ -38,6 +38,11 @@
 
 这个仓库就是干这个用的。
 
+> **2026-11-17 范围说明**：本仓库包含多个可独立使用的工具包。芙兰 QQ 文字入口当前只接 **owner 私聊**；**群聊永久关闭**；`phone-mcp`、`qzone`、`own-life` 是独立工具，**不等于 QQ 入口已开放**；语音/图片文件/外部工具当前只做离线接口/桩（S7/T7 71 项，实际供应商/硬件未接，**不视为原 D/E 完整完成**）；S6 已完成 8791 隔离浏览器基本验收（假模型/临时合成数据；**未做真实 QQ/模型/重启/长时**）；真实 QQ 平台验收**未完成**，0 平台验收不等于可用率 0。
+>
+> 目标、执行拆分、工程默认/待确认项、审计记录（工程默认不是用户确认）：
+> [目标设计](docs/flandre-target-design.md) · [执行计划](docs/flandre-execution-plan.md) · [决策记录](docs/flandre-decisions.md) · [审计报告](docs/reports/project-progress-audit-2026-11-17.md) · [当前实现验收](docs/reports/flandre-implementation-acceptance-2026-11-17.md) · [最终 QA](docs/reports/flandre-final-qa-2026-11-17.md)
+
 ---
 
 ## ⚡ 不想碰命令行？
@@ -71,6 +76,8 @@
 | 🗣️ **[qzone](packages/qzone) + [qzone-mcp](packages/qzone-mcp)** | 让它**自己发 QQ 空间说说** | 发说说 · 看动态 · 点赞 · 评论（带限额） |
 
 拼起来就是一只**住在 QQ 里、还长着手**的 AI。
+
+> 注：上表的手机/空间能力属于独立工具包，**不是**芙兰 QQ 文字入口的已开放能力；入口范围见上方“2026-11-17 范围说明”。
 
 ---
 

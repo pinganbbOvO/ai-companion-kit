@@ -10,12 +10,35 @@ npm install ai-companion
 ```
 
 ```js
-import { Memory, Humanizer, Waker } from 'ai-companion';
+import { Memory, Humanizer, Waker, AgentLoop } from 'ai-companion';
 
 const mem = new Memory({ dir: './data' });      // 记忆：按「人」存
 const human = new Humanizer();                   // 说话：像人打字
 const waker = new Waker({ names: ['小鱼'] });     // 场合：该不该理
+const loop = new AgentLoop({ onTurn });           // 持续轮次 / 延迟唤醒
 ```
+
+### 工具调用与提醒
+
+`Brain.reply` 支持 OpenAI-compatible `tools`。模型返回 `tool_calls` 时，Brain 会把
+`assistant` 工具调用和执行结果以 `tool` 消息追加到同一轮上下文，再继续请求模型，最多
+8 轮；工具参数错误会直接失败并保留清晰错误，不会伪造成功回复。调用方通过
+`executeTool(name, args, meta)` 执行实际副作用。
+
+QQ 入口提供 `schedule_create` 工具。参数是 `prompt`、`title`，以及二选一的
+`after_seconds` 或 ISO 8601 `at`，例如用户说“30 秒后提醒我去吃饭”时模型应调用：
+
+```json
+{
+  "prompt": "去吃饭",
+  "title": "吃饭",
+  "after_seconds": 30
+}
+```
+
+成功后任务交给 `AgentLoop.schedule`，按会话持久化到 `data/scheduled-*.json`，进程重启
+会恢复未完成任务；队列已满、参数越界或策略拒绝时工具返回失败，模型必须据此向用户说明。
+旧版 `[[schedule:毫秒:意图:内容]]` 控制行和明确中文相对提醒仍作为兼容回退，但不再是主要路径。
 
 ---
 
@@ -167,7 +190,12 @@ npm start         # 真跑
                     │  Waker · 该不该说话            │
                     │  @/名字/提问/拍/关键词/概率     │
                     └───────────┬───────────────────┘
-                          醒了  │
+                          醒了  │ 放进 AgentLoop inbox
+                    ┌───────────▼───────────────────┐
+                    │  AgentLoop · 持续轮次          │
+                    │  next-turn / next-step / 定时唤醒│
+                    └───────────┬───────────────────┘
+                                │
                     ┌───────────▼───────────────────┐
                     │  Brain · 生成回复              │
                     │  ┌─────────────────────────┐  │
@@ -192,7 +220,7 @@ npm start         # 真跑
 
 ---
 
-## 五个模块
+## 六个模块
 
 | 模块 | 干什么 | 单独用 |
 |---|---|---|
@@ -201,6 +229,7 @@ npm start         # 真跑
 | `Brain` | 拼上下文 → 调模型 → 写回记忆 | ✅ |
 | `Humanizer` | 打字时长 / 分条 / 停顿 | ✅ |
 | `Waker` | 该不该说话 / 潜水管理 | ✅ |
+| `AgentLoop` | inbox、轮次边界、串行执行、延迟唤醒 | ✅ |
 | `OneBot` | QQ（OneBot v11）适配 | 可替换 |
 
 ### Memory · 记忆怎么存的

@@ -1,0 +1,115 @@
+{
+  "schema": "flandre-implementation-offline-delivery/v1",
+  "sourceHead": "6a1b71d072a019de98a4ddf65b77fe92e321a17f",
+  "sourceIndexTree": "db93d899f35c34aa959458a8c187fdf1a8fcf768",
+  "baseline": "d50f56ce721ea59843b5c78048b0f9ec3c67cc0b",
+  "i05": {
+    "run": "run-1795790220440869224",
+    "candidate": "36185176a7f7353803e233e5fbfc22b67d15e7b2",
+    "patchSha256": "c833ba3bbbd42cdba2926a59ae6ee8a60b7fcd7c839f15d2caa4a57eb157f5f8",
+    "coverage": {
+      "covered": 76,
+      "eligible": 76
+    }
+  },
+  "i06": {
+    "run": "run-1795789937134644851",
+    "candidate": "8297272bcfeb5fdb45fab1ed3871b4399dfc7926",
+    "patchSha256": "66e27e4e24a68bc8cca50b48b3dc142291ae9be4f3436d8061477dcc040933fb",
+    "bundleSha256": "3e16b0d6f503a18237c042f85b1a0862083a35883e29e9eabaaa90e3aeaa1432",
+    "coverage": {
+      "status": "pass",
+      "covered": 551,
+      "eligible": 559
+    },
+    "comparison": "LF normalization only; Windows checkout bytes retained",
+    "files": [
+      {
+        "file": "examples/flandre/cli.js",
+        "sha256": "de837c8e5c97a57c727d9e5f83487f3a8adea4c31f6b06cc13cd4f3c71db7a04",
+        "lfNormalizedSha256": "0938b82d743f2b07baa31d22b475007e4774186bc09ecb81d128560941efa478",
+        "candidateContentMatches": true
+      },
+      {
+        "file": "examples/flandre/core.config.example.json",
+        "sha256": "5dc8da2e08abde532efec49b125bb6c5dc64e6e7c16908156be897dde2f4ae3a",
+        "lfNormalizedSha256": "b464ed704380b4befb63d29d63669f9b58a48ccda9b9fdbbd3dd0223d991484d",
+        "candidateContentMatches": true
+      },
+      {
+        "file": "examples/flandre/qq.js",
+        "sha256": "388aca5a4d67af825e127610b46640825cf3aae0da84747f26d6100cd028bbe9",
+        "lfNormalizedSha256": "1c1e55bfc15e9c0629cd97be3253e5d930a617b73153ea68349694cd6e2b75b0",
+        "candidateContentMatches": true
+      },
+      {
+        "file": "examples/flandre/runtime-config.js",
+        "sha256": "01b1d8bef836d8cf0862f5e5e52f89d821f101b354bd8a370eea9a1f23e15ab1",
+        "lfNormalizedSha256": "63a55b836adbb8282147ffd1a99e623f449d9ea1817d5f17547eb16e2e4f7dab",
+        "candidateContentMatches": true
+      },
+      {
+        "file": "examples/flandre/server.js",
+        "sha256": "ce4a9367228da1aad89783d0cb5bcb2024bb8aff816240087419bee00b974867",
+        "lfNormalizedSha256": "8b4cb75876c52411a9ec6647728fec7450be01060cc4effbf6def3926bc27d9f",
+        "candidateContentMatches": true
+      },
+      {
+        "file": "examples/flandre/test/i06-shared-entry-wiring.test.mjs",
+        "sha256": "055fa7038e9e1a484adb51512a9ec9e750c84443ab4eff1f65ea5100eed1ca02",
+        "lfNormalizedSha256": "56340de71ae862eb1ba01318a6766a8153dc9d096aed9a5b25707493d0583f4a",
+        "candidateContentMatches": true
+      }
+    ]
+  },
+  "fixtureRepair": {
+    "file": "scripts/flandre-test-dashboard.test.mjs",
+    "reason": "Windows ephemeral port 10080 was rejected by Fetch before HTTP request; test client now uses node:http",
+    "pinnedPortBeforeExit": 1,
+    "pinnedPortAfterExit": 0,
+    "fullDashboardTests": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0
+    }
+  },
+  "boundaries": {
+    "realQq": false,
+    "realRuntimeModel": false,
+    "realUserData": false,
+    "loraTraining": false,
+    "deployment": false
+  },
+  "v07": {
+    "exitCode": 0,
+    "testFiles": 77,
+    "tests": 948,
+    "scenarios": {
+      "passed": 32,
+      "selected": 32,
+      "steps": 380
+    },
+    "sourceFingerprint": {
+      "fileCount": 171,
+      "sha256": "3d3b1b9bceb2fe5753c93dfc1fcc76c4d42c51daaa8ea8b0dbf3845822b479e8",
+      "algorithm": "git ls-files --cached --others --exclude-standard -z; unique sorted JS/MJS/JSON under examples/flandre, packages, scripts plus package.json; exclude data/node_modules/work/.git and local configs; SHA256 of path NUL byteHash entries joined by LF"
+    },
+    "postDocumentationChecks": {
+      "structure": {
+        "exitCode": 0,
+        "pass": 226,
+        "fail": 0,
+        "warn": 18
+      },
+      "docs": {
+        "exitCode": 0,
+        "files": 5,
+        "references": 36,
+        "problems": 0
+      },
+      "diffCheckExitCode": 0,
+      "headUnchanged": true,
+      "indexUnchanged": true
+    }
+  }
+}

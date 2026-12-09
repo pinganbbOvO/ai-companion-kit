@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>芙兰</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f8fa;--white:#fff;--ink:#24252b;--muted:#747783;--line:#e6e7ec;--red:#b52c45;--red-soft:#f7e9ed;--blue:#395f9d;--blue-soft:#eaf0fa;--green:#286a55;--green-soft:#e8f3ef;--shadow:0 18px 55px #24252b12}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:15px}button,textarea{font:inherit}button{cursor:pointer}.app{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:940px;margin:0 auto;padding:0 28px}
+    header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.identity{display:flex;gap:12px;align-items:center}.seal{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font-size:19px;font-weight:700}.title{font-size:18px;font-weight:650}.sub{font-size:12px;color:var(--muted);margin-top:3px}.clear{border:1px solid var(--line);background:var(--white);color:#545762;padding:8px 12px;border-radius:7px;font-size:13px}.clear:hover{border-color:#c3c5cd;color:var(--red)}
+    main{width:min(100%,720px);margin:0 auto;display:flex;flex-direction:column;min-height:0}.welcome{padding:62px 10px 32px;text-align:center}.mark{width:54px;height:54px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font-size:26px}.welcome h1{font-size:24px;margin:0 0 8px;font-weight:650}.welcome p{margin:0;color:var(--muted);line-height:1.7}.suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}.suggestion{border:1px solid var(--line);background:var(--white);border-radius:18px;padding:8px 12px;color:#555864;font-size:13px}.suggestion:hover{border-color:#d7a0ac;color:var(--red)}
+    .messages{flex:1;overflow:auto;padding:12px 4px 24px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}.row{display:flex;gap:10px;align-items:flex-start;max-width:88%}.row.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:650;background:var(--red-soft);color:var(--red)}.user .avatar{background:var(--blue-soft);color:var(--blue)}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.72;padding:10px 14px;border-radius:4px 13px 13px 13px;background:var(--white);box-shadow:0 2px 7px #24252b08}.user .bubble{background:#edf2fb;border-radius:13px 4px 13px 13px}.error{align-self:center;padding:9px 12px;background:var(--red-soft);color:#8e293d;border-radius:6px;font-size:13px}.typing{align-self:flex-start;color:var(--muted);font-size:13px;padding:5px 40px}.dots::after{content:"";animation:dots 1.2s steps(4,end) infinite}@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+    footer{padding:12px 0 18px}.config{font-size:12px;color:var(--muted);text-align:center;margin:0 0 10px}.config.bad{color:#9a273e}.composer{display:flex;align-items:flex-end;gap:10px;padding:10px;background:var(--white);border:1px solid #dadce3;border-radius:10px;box-shadow:var(--shadow)}textarea{width:100%;resize:none;border:0;outline:0;background:transparent;color:var(--ink);max-height:180px;min-height:28px;padding:5px 3px;line-height:1.55}textarea::placeholder{color:#a0a2ac}.send{width:38px;height:38px;flex:none;border:0;border-radius:7px;background:var(--red);color:white;font-size:18px}.send:hover{background:#982239}.send:disabled{opacity:.45;cursor:wait}.note{text-align:center;color:#9698a1;font-size:11px;margin-top:9px}
+    .companion{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line)}.chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:4px 8px;font-size:11px;line-height:1.2;color:var(--muted);white-space:nowrap}.chip-label{color:#9a9ca6}.chip-value{color:#4d505b;font-weight:600}.chip.ok .chip-value{color:var(--green)}.chip.warn .chip-value{color:#9a6a1f}.chip.off .chip-value{color:var(--muted)}.chip.pending .chip-value{color:#9a6a1f}.interaction-toggle{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap;cursor:pointer}.interaction-toggle input{width:14px;height:14px;margin:0;accent-color:var(--red);cursor:pointer}.interaction-toggle input:disabled{cursor:wait;opacity:.55}.status-note{font-size:11px;color:#8a6a2f;text-align:center;margin:0;padding:6px 2px 0}.row.local{max-width:88%}.row.local .bubble{background:var(--green-soft);border:1px solid #cfe3da;box-shadow:none}.local-tag{display:block;font-size:10px;color:var(--green);letter-spacing:.02em;margin-bottom:4px}.local-text{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+    @media(max-width:600px){.app{padding:0 14px}header{height:64px}.welcome{padding:42px 4px 24px}.welcome h1{font-size:22px}.suggestions{gap:6px}.suggestion{font-size:12px;padding:7px 10px}.row{max-width:94%}.companion{gap:8px}.chip{font-size:10px;padding:3px 7px}.interaction-toggle{font-size:10px}.messages{gap:14px}.sub{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="identity"><div class="seal" aria-hidden="true">芙</div><div><div class="title">芙兰</div><div class="sub">慢慢认识现实世界</div></div></div>
+      <button class="clear" id="clear" type="button" title="清除当前对话">新对话</button>
+    </header>
+    <main>
+      <section class="companion" id="companion" aria-label="芙兰的本地状态">
+        <div class="chips">
+          <span class="chip pending" id="persona-chip"><span class="chip-label">人格</span><span class="chip-value" id="persona-value">待连接</span></span>
+          <span class="chip pending" id="memory-chip"><span class="chip-label">记忆</span><span class="chip-value" id="memory-value">待连接</span></span>
+          <span class="chip pending" id="presence-chip"><span class="chip-label">在场</span><span class="chip-value" id="presence-value">待连接</span></span>
+        </div>
+        <label class="interaction-toggle" for="interaction-toggle" title="只在本机接收欢迎/休息提示，不上传聊天内容">
+          <input type="checkbox" id="interaction-toggle" disabled>
+          <span id="interaction-label">本地互动 · 待连接</span>
+        </label>
+      </section>
+      <p class="status-note" id="companion-note" role="status" aria-live="polite" hidden></p>
+      <section class="welcome" id="welcome">
+        <div class="mark" aria-hidden="true">✿</div>
+        <h1>嗨，我是芙兰</h1>
+        <p>你今天有什么想和我说的吗？</p>
+        <div class="suggestions">
+          <button class="suggestion" type="button">今天吃了什么</button>
+          <button class="suggestion" type="button">最近在玩什么</button>
+          <button class="suggestion" type="button">给你讲个小发现</button>
+        </div>
+      </section>
+      <section class="messages" id="messages" aria-live="polite" aria-label="聊天记录"></section>
+    </main>
+    <footer>
+      <p class="config" id="config" role="status">正在检查模型配置…</p>
+      <form class="composer" id="form">
+        <textarea id="input" rows="1" maxlength="4000" placeholder="和芙兰说说话…" aria-label="输入消息"></textarea>
+        <button class="send" id="send" type="submit" aria-label="发送消息" title="发送">↑</button>
+      </form>
+      <div class="note">长期摘要保存在这台电脑上；“新对话”只清除当前窗口历史。输入框中按 Enter 发送，Shift + Enter 换行。</div>
+    </footer>
+  </div>
+  <script>
+    const messages = document.querySelector('#messages');
+    const input = document.querySelector('#input');
+    const send = document.querySelector('#send');
+    const configStatus = document.querySelector('#config');
+    const welcome = document.querySelector('#welcome');
+    const storeKey = 'flandre-mvp-chat-v1';
+    let history = [];
+    try { history = JSON.parse(localStorage.getItem(storeKey) || '[]'); if (!Array.isArray(history)) history = []; } catch { history = []; }
+
+    function append(text, who) {
+      welcome.hidden = true;
+      const row = document.createElement('div'); row.className = 'row ' + who;
+      const avatar = document.createElement('div'); avatar.className = 'avatar'; avatar.textContent = who === 'user' ? '你' : '芙';
+      const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+      row.append(avatar, bubble); messages.append(row); messages.scrollTop = messages.scrollHeight;
+    }
+    function saveHistory() {
+      history = history.slice(-100);
+      try { localStorage.setItem(storeKey, JSON.stringify(history)); } catch { configStatus.textContent = '浏览器本地存储空间不足；本轮仍可继续聊天。'; }
+    }
+    for (const item of history) if (item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string') append(item.content, item.role === 'user' ? 'user' : 'assistant');
+
+    fetch('/api/config').then(r => r.json()).then(c => {
+      if (c.ready) { configStatus.textContent = `已连接 ${c.model} · ${c.baseUrl}`; }
+      else { configStatus.textContent = c.error || '模型尚未配置'; configStatus.classList.add('bad'); }
+    }).catch(() => { configStatus.textContent = '本地服务没有响应，请重新启动。'; configStatus.classList.add('bad'); });
+
+    async function submit(text) {
+      const value = text.trim(); if (!value || send.disabled) return;
+      append(value, 'user'); history.push({ role: 'user', content: value }); saveHistory();
+      input.value = ''; input.style.height = 'auto'; send.disabled = true;
+      const waiting = document.createElement('div'); waiting.className = 'typing dots'; waiting.textContent = '芙兰在想'; messages.append(waiting); messages.scrollTop = messages.scrollHeight;
+      try {
+        const response = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: value, history: history.slice(0, -1).map(m => ({ isSelf: m.role === 'assistant', text: m.content })) }) });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || '请求失败');
+        waiting.remove(); append(result.text, 'assistant'); history.push({ role: 'assistant', content: result.text }); saveHistory();
+      } catch (error) {
+        waiting.remove(); const message = document.createElement('div'); message.className = 'error'; message.textContent = error.message || '连接失败'; messages.append(message); messages.scrollTop = messages.scrollHeight;
+      } finally { send.disabled = false; input.focus(); }
+    }
+    document.querySelector('#form').addEventListener('submit', e => { e.preventDefault(); submit(input.value); });
+    input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 180) + 'px'; });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(input.value); } });
+    document.querySelectorAll('.suggestion').forEach(b => b.addEventListener('click', () => { input.value = b.textContent; input.focus(); input.setSelectionRange(input.value.length, input.value.length); }));
+    document.querySelector('#clear').addEventListener('click', () => { history = []; messages.replaceChildren(); welcome.hidden = false; localStorage.removeItem(storeKey); input.focus(); });
+
+    // ── 本地状态与互动气泡（内容盲）──────────────────────────────
+    // 只读取后端投影后的状态/消息；不把聊天内容发给状态接口。
+    // 后端尚未上线时显示「待连接」，不伪造已启用/已连接。
+    const COMPANION_STATUS_URL = '/api/companion/status';
+    const PRESENCE_MESSAGES_URL = '/api/presence/messages';
+    const PRESENCE_SETTINGS_URL = '/api/presence/settings';
+    const STATUS_POLL_MS = 15000;
+    const MESSAGE_POLL_MS = 3000;
+    const STATUS_BACKOFF_MAX_MS = 60000;
+    const MESSAGE_BACKOFF_MAX_MS = 30000;
+    const MAX_SEEN_MESSAGES = 200;
+    const MAX_LOCAL_ROWS = 50;
+    const personaChip = document.querySelector('#persona-chip');
+    const personaValue = document.querySelector('#persona-value');
+    const memoryChip = document.querySelector('#memory-chip');
+    const memoryValue = document.querySelector('#memory-value');
+    const presenceChip = document.querySelector('#presence-chip');
+    const presenceValue = document.querySelector('#presence-value');
+    const interactionToggle = document.querySelector('#interaction-toggle');
+    const interactionLabel = document.querySelector('#interaction-label');
+    const companionNote = document.querySelector('#companion-note');
+
+    let statusTimer = null;
+    let statusInFlight = false;
+    let statusFailures = 0;
+    let statusAbort = null;
+    let statusGeneration = 0;
+    let messageTimer = null;
+    let messagesInFlight = false;
+    let messageFailures = 0;
+    let messagesAbort = null;
+    let messagesGeneration = 0;
+    let settingsInFlight = false;
+    let settingsAbort = null;
+    let settingsRevision = 0;
+    let interactionEnabled = false;
+    let interactionKnown = false;
+    let messageCursor = null;
+    let destroyed = false;
+    let pageVisible = document.visibilityState !== 'hidden';
+    const seenMessageIds = new Set();
+    const localRows = [];
+
+    function setCompanionNote(text) {
+      const value = typeof text === 'string' ? text.trim() : '';
+      companionNote.textContent = value;
+      companionNote.hidden = !value;
+    }
+
+    function setChip(chip, valueEl, text, tone, detail) {
+      chip.className = 'chip ' + tone;
+      valueEl.textContent = text;
+      chip.title = typeof detail === 'string' ? detail : '';
+    }
+
+    function shortText(value, max) {
+      return typeof value === 'string' ? value.trim().slice(0, max) : '';
+    }
+
+    // 传感器证据只有三种：connected / disconnected / unknown。
+    // 后端新字段是 presence.sensor；旧后端只有 presence.sensorConnected 布尔值。
+    function presenceSensorState(presence) {
+      const value = shortText(presence && presence.sensor, 16);
+      if (value === 'connected' || value === 'disconnected' || value === 'unknown') return value;
+      if (presence && presence.sensorConnected === true) return 'connected';
+      if (presence && presence.sensorConnected === false) return 'disconnected';
+      return 'unknown';
+    }
+
+    function setPending(reason) {
+      setChip(personaChip, personaValue, '待连接', 'pending');
+      setChip(memoryChip, memoryValue, '待连接', 'pending');
+      setChip(presenceChip, presenceValue, '待连接', 'pending');
+      interactionKnown = false;
+      interactionEnabled = false;
+      interactionToggle.disabled = true;
+      interactionToggle.checked = false;
+      interactionLabel.textContent = '本地互动 · 待连接';
+      messageCursor = null;
+      messageFailures = 0;
+      stopMessages();
+      setCompanionNote(reason || '本地状态接口待连接，聊天不受影响。');
+    }
+
+    function applyInteractionEnabled(enabled) {
+      const next = enabled === true;
+      const changed = !interactionKnown || next !== interactionEnabled;
+      interactionKnown = true;
+      interactionEnabled = next;
+      interactionToggle.checked = next;
+      interactionToggle.disabled = false;
+      interactionLabel.textContent = '本地互动 · ' + (next ? '已开启' : '已关闭');
+      if (!changed) return;
+      messageCursor = null;
+      messageFailures = 0;
+      if (next) startMessages(0);
+      else stopMessages();
+    }
+
+    function renderStatus(status, settingsAtStart) {
+      if (!status || typeof status !== 'object') { setPending(); return; }
+      const persona = status.persona;
+      if (persona && typeof persona.enabled === 'boolean') {
+        const sections = Array.isArray(persona.sections)
+          ? persona.sections.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim().slice(0, 32)).slice(0, 12)
+          : [];
+        const text = persona.enabled ? ('已启用' + (sections.length ? ' · ' + sections.length + ' 段' : '')) : '未启用';
+        setChip(personaChip, personaValue, text, persona.enabled ? 'ok' : 'off', sections.join(' / '));
+      } else {
+        setChip(personaChip, personaValue, '待连接', 'pending');
+      }
+
+      const memory = status.memory;
+      if (memory && typeof memory.ok === 'boolean') {
+        const version = memory.layoutVersion === undefined || memory.layoutVersion === null
+          ? ''
+          : String(memory.layoutVersion).replace(/^v/i, '').slice(0, 16);
+        const retrieval = shortText(memory.retrieval, 24);
+        const state = shortText(memory.state, 24);
+        const parts = [];
+        if (version) parts.push('v' + version);
+        if (retrieval) parts.push(retrieval);
+        parts.push(memory.ok ? '正常' : (state || '异常'));
+        setChip(memoryChip, memoryValue, parts.join(' · '), memory.ok ? 'ok' : 'warn', state);
+      } else {
+        setChip(memoryChip, memoryValue, '待连接', 'pending');
+      }
+
+      const presence = status.presence;
+      if (presence && typeof presence.enabled === 'boolean') {
+        const sensor = presenceSensorState(presence);
+        const sensorLabel = sensor === 'connected'
+          ? '传感器 已连接'
+          : sensor === 'disconnected' ? '传感器 未连接' : '传感器 未知';
+        // 没有新鲜的传感器证据时一律显示「未知」：重启恢复的旧状态、
+        // 冷却残留或 90 秒没心跳，都不能让页面替她说「她在场」。
+        const rawState = shortText(presence.state, 24);
+        const state = sensor === 'connected' ? rawState : 'unknown';
+        const stateLabel = { present: '在场', idle: '空闲', away: '离开', unknown: '未知' }[state] || state || '未知';
+        const text = presence.enabled ? (stateLabel + ' · ' + sensorLabel) : '已关闭';
+        setChip(presenceChip, presenceValue, text, presence.enabled ? (sensor === 'connected' ? 'ok' : 'warn') : 'off', sensorLabel);
+        if (!settingsInFlight && settingsAtStart === settingsRevision) applyInteractionEnabled(presence.enabled);
+      } else {
+        setChip(presenceChip, presenceValue, '待连接', 'pending');
+        if (!settingsInFlight && settingsAtStart === settingsRevision) {
+          interactionKnown = false;
+          interactionEnabled = false;
+          interactionToggle.disabled = true;
+          interactionToggle.checked = false;
+          interactionLabel.textContent = '本地互动 · 待连接';
+          stopMessages();
+        }
+      }
+      if (presence && typeof presence.enabled === 'boolean') setCompanionNote('');
+      else setCompanionNote('本地互动状态待连接，聊天不受影响。');
+    }
+
+    function statusBackoff() {
+      const exponent = Math.min(Math.max(statusFailures - 1, 0), 2);
+      return Math.min(STATUS_BACKOFF_MAX_MS, STATUS_POLL_MS * Math.pow(2, exponent));
+    }
+
+    function messageBackoff() {
+      return Math.min(MESSAGE_BACKOFF_MAX_MS, MESSAGE_POLL_MS * Math.pow(2, Math.min(messageFailures, 4)));
+    }
+
+    function startStatus(delay) {
+      if (destroyed || !pageVisible) return;
+      if (statusTimer !== null) clearTimeout(statusTimer);
+      statusTimer = setTimeout(pollStatus, Math.max(0, delay));
+    }
+
+    function stopStatus() {
+      statusGeneration += 1;
+      if (statusTimer !== null) { clearTimeout(statusTimer); statusTimer = null; }
+      if (statusAbort) { try { statusAbort.abort(); } catch { /* ignore */ } statusAbort = null; }
+      statusInFlight = false;
+    }
+
+    function startMessages(delay) {
+      if (destroyed || !pageVisible || !interactionEnabled) return;
+      if (messageTimer !== null) clearTimeout(messageTimer);
+      messageTimer = setTimeout(pollMessages, Math.max(0, delay));
+    }
+
+    function stopMessages() {
+      messagesGeneration += 1;
+      if (messageTimer !== null) { clearTimeout(messageTimer); messageTimer = null; }
+      if (messagesAbort) { try { messagesAbort.abort(); } catch { /* ignore */ } messagesAbort = null; }
+      messagesInFlight = false;
+    }
+
+    async function pollStatus() {
+      statusTimer = null;
+      if (destroyed || !pageVisible) return;
+      if (statusInFlight) { startStatus(STATUS_POLL_MS); return; }
+      statusInFlight = true;
+      const generation = statusGeneration;
+      const settingsAtStart = settingsRevision;
+      const controller = new AbortController();
+      statusAbort = controller;
+      try {
+        const response = await fetch(COMPANION_STATUS_URL, { signal: controller.signal, headers: { accept: 'application/json' } });
+        if (!response || !response.ok) throw new Error('status-unavailable');
+        const data = await response.json();
+        if (generation !== statusGeneration || destroyed || !pageVisible) return;
+        if (!data || typeof data !== 'object') throw new Error('status-shape');
+        renderStatus(data, settingsAtStart);
+        statusFailures = 0;
+        startStatus(STATUS_POLL_MS);
+      } catch (error) {
+        if (generation !== statusGeneration || destroyed || !pageVisible) return;
+        statusFailures += 1;
+        setPending(statusFailures === 1 ? '本地状态接口待连接，聊天不受影响。' : '本地状态接口仍未连接，稍后自动重试。');
+        startStatus(statusBackoff());
+      } finally {
+        if (generation === statusGeneration) {
+          statusInFlight = false;
+          statusAbort = null;
+        }
+      }
+    }
+
+    function rememberMessageId(message) {
+      if (!message || typeof message.id !== 'string' || !message.id) return;
+      seenMessageIds.add(message.id);
+      while (seenMessageIds.size > MAX_SEEN_MESSAGES) {
+        const oldest = seenMessageIds.values().next().value;
+        seenMessageIds.delete(oldest);
+      }
+    }
+
+    function isNearBottom() {
+      const remaining = messages.scrollHeight - messages.scrollTop - messages.clientHeight;
+      return !Number.isFinite(remaining) || remaining < 80;
+    }
+
+    function appendLocalMessage(message) {
+      const text = typeof message.text === 'string' ? message.text.trim() : '';
+      if (!text) return;
+      const kind = message.kind === 'welcome-back' || message.kind === 'break-reminder' ? message.kind : 'local';
+      const label = kind === 'welcome-back'
+        ? '本地互动 · 欢迎回来'
+        : kind === 'break-reminder' ? '本地互动 · 休息提醒' : '本地互动';
+      const nearBottom = isNearBottom();
+      welcome.hidden = true;
+      const row = document.createElement('div');
+      row.className = 'row assistant local';
+      row.dataset.kind = kind;
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.textContent = '芙';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble local-bubble';
+      const tag = document.createElement('span');
+      tag.className = 'local-tag';
+      tag.textContent = label;
+      const body = document.createElement('span');
+      body.className = 'local-text';
+      body.textContent = text;
+      bubble.append(tag, body);
+      row.append(avatar, bubble);
+      messages.append(row);
+      localRows.push(row);
+      while (localRows.length > MAX_LOCAL_ROWS) {
+        const oldest = localRows.shift();
+        if (oldest && oldest.parentNode) oldest.remove();
+      }
+      if (nearBottom) messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function pollMessages() {
+      messageTimer = null;
+      if (destroyed || !pageVisible || !interactionEnabled) return;
+      if (messagesInFlight) { startMessages(MESSAGE_POLL_MS); return; }
+      messagesInFlight = true;
+      const generation = messagesGeneration;
+      const controller = new AbortController();
+      messagesAbort = controller;
+      const hadCursor = typeof messageCursor === 'string' && messageCursor.length > 0;
+      const url = hadCursor
+        ? PRESENCE_MESSAGES_URL + '?after=' + encodeURIComponent(messageCursor)
+        : PRESENCE_MESSAGES_URL;
+      try {
+        const response = await fetch(url, { signal: controller.signal, headers: { accept: 'application/json' } });
+        if (!response || !response.ok) throw new Error('messages-unavailable');
+        const data = await response.json();
+        if (generation !== messagesGeneration || destroyed || !pageVisible || !interactionEnabled) return;
+        if (!data || typeof data !== 'object') throw new Error('messages-shape');
+        if (typeof data.cursor === 'string') messageCursor = data.cursor;
+        else if (data.cursor === null) messageCursor = null;
+        const list = Array.isArray(data.messages) ? data.messages : [];
+        if (!hadCursor) {
+          for (const item of list) rememberMessageId(item);
+        } else {
+          for (const item of list) {
+            if (!item || typeof item.id !== 'string' || !item.id || typeof item.text !== 'string') continue;
+            if (seenMessageIds.has(item.id)) continue;
+            rememberMessageId(item);
+            appendLocalMessage(item);
+          }
+        }
+        messageFailures = 0;
+        startMessages(MESSAGE_POLL_MS);
+      } catch (error) {
+        if (generation !== messagesGeneration || destroyed || !pageVisible || !interactionEnabled) return;
+        messageFailures += 1;
+        startMessages(messageBackoff());
+      } finally {
+        if (generation === messagesGeneration) {
+          messagesInFlight = false;
+          messagesAbort = null;
+        }
+      }
+    }
+
+    interactionToggle.addEventListener('change', async () => {
+      if (destroyed || settingsInFlight || !interactionKnown) return;
+      const desired = interactionToggle.checked === true;
+      const previous = interactionEnabled;
+      // 关闭先本地暂停：等待后端确认期间也不接收新的本地气泡。
+      // 如果保存失败，catch 里再从最新 cursor 恢复。
+      if (!desired) {
+        interactionEnabled = false;
+        messageCursor = null;
+        messageFailures = 0;
+        stopMessages();
+      }
+      settingsInFlight = true;
+      interactionToggle.disabled = true;
+      interactionLabel.textContent = '本地互动 · 保存中';
+      const controller = new AbortController();
+      settingsAbort = controller;
+      try {
+        const response = await fetch(PRESENCE_SETTINGS_URL, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ enabled: desired }),
+          signal: controller.signal,
+        });
+        if (!response || !response.ok) throw new Error('settings-unavailable');
+        const data = await response.json();
+        if (!data || typeof data.enabled !== 'boolean') throw new Error('settings-shape');
+        settingsInFlight = false;
+        settingsRevision += 1;
+        applyInteractionEnabled(data.enabled);
+        setCompanionNote('');
+      } catch (error) {
+        if (destroyed) return;
+        settingsInFlight = false;
+        interactionToggle.checked = previous;
+        interactionToggle.disabled = false;
+        applyInteractionEnabled(previous);
+        setCompanionNote('互动开关保存失败，已恢复原状态；稍后再试。');
+      } finally {
+        settingsInFlight = false;
+        settingsAbort = null;
+        if (!destroyed && interactionKnown) interactionToggle.disabled = false;
+      }
+    });
+
+    function handleVisibilityChange() {
+      const visible = document.visibilityState !== 'hidden';
+      if (visible === pageVisible) return;
+      pageVisible = visible;
+      if (!visible) {
+        stopStatus();
+        stopMessages();
+        return;
+      }
+      startStatus(0);
+      if (interactionEnabled) startMessages(0);
+    }
+
+    function destroyPage() {
+      if (destroyed) return;
+      destroyed = true;
+      stopStatus();
+      stopMessages();
+      if (settingsAbort) { try { settingsAbort.abort(); } catch { /* ignore */ } settingsAbort = null; }
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', destroyPage);
+      window.removeEventListener('beforeunload', destroyPage);
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', destroyPage);
+    window.addEventListener('beforeunload', destroyPage);
+    document.querySelector('#clear').addEventListener('click', () => { localRows.length = 0; });
+
+    if (pageVisible) startStatus(0);
+
+    // ── 本地在场信号（内容盲）─────────────────────────────────────
+    // 只上报「刚才有没有人在」：一个 kind + 一个布尔量（+ 可选时间戳）。
+    // 不发送输入框内容、窗口标题、URL、文件名、截图、剪贴板或任何用户标识。
+    // 失败静默：在场信号永远不能影响聊天本身。
+    const presenceEndpoint = '/api/presence';
+    const presenceActivityGapMs = 30000;
+    const presenceHeartbeatMs = 60000;
+    let lastPresenceActivityAt = 0;
+    let lastFocusSignal = null;
+    let presenceState = 'unknown';
+
+    function sendPresence(kind, flagName, flagValue) {
+      const payload = { kind };
+      payload[flagName] = flagValue === true;
+      try {
+        fetch(presenceEndpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true,
+        }).then(response => (response.ok ? response.json() : null)).then(data => {
+          if (!data || typeof data.state !== 'string') return;
+          presenceState = data.state;
+          window.dispatchEvent(new CustomEvent('flandre:presence', {
+            detail: { state: data.state, events: Array.isArray(data.events) ? data.events : [] },
+          }));
+        }).catch(() => {});
+      } catch { /* 在场信号失败不影响聊天 */ }
+    }
+
+    // 初始活动：页面打开就算「有人在场」。
+    lastPresenceActivityAt = Date.now();
+    sendPresence('activity', 'active', true);
+
+    // 焦点/可见性变化：获得焦点算回来，失去焦点只上报布尔量。
+    function reportFocus(focused) {
+      const next = focused === true;
+      if (next === lastFocusSignal) return;
+      lastFocusSignal = next;
+      sendPresence('focus', 'focused', next);
+    }
+    window.addEventListener('focus', () => reportFocus(true));
+    window.addEventListener('blur', () => reportFocus(false));
+    document.addEventListener('visibilitychange', () => reportFocus(document.visibilityState === 'visible'));
+
+    // 轻量心跳：只在页面可见时发送，页面隐藏就安静，避免后台空转。
+    setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      sendPresence('heartbeat', 'alive', true);
+    }, presenceHeartbeatMs);
+
+    // 本地输入活动：节流后只报「有活动」，不碰输入内容。
+    function reportActivity() {
+      const now = Date.now();
+      if (now - lastPresenceActivityAt < presenceActivityGapMs) return;
+      lastPresenceActivityAt = now;
+      sendPresence('activity', 'active', true);
+    }
+    input.addEventListener('input', reportActivity, { passive: true });
+    document.addEventListener('keydown', reportActivity, { passive: true });
+  </script>
+</body>
+</html>

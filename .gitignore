@@ -41,5 +41,7 @@ node_modules/
 # Python 服务运行产物
 __pycache__/
 *.pyc
+.venv/
 packages/her-voice/out/
 packages/her-voice/state/
+docs/codewiki/temp/

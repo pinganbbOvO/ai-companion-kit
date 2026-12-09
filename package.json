@@ -10,6 +10,11 @@
   "scripts": {
     "demo": "node packages/companion/examples/demo.js",
     "check": "node scripts/check.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs",
+    "docs:generate": "node scripts/code-docs.mjs generate",
+    "docs:config": "node scripts/code-docs.mjs config",
+    "docs:check": "node scripts/code-docs.mjs check",
     "phone": "node packages/phone-mcp/src/phone-mcp.js",
     "phone:test": "node packages/phone-mcp/src/phone-mcp.js --selftest",
     "qzone": "node packages/qzone/open-zone.mjs",

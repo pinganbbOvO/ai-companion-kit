@@ -1,0 +1,77 @@
+{
+  "baseUrl": "https://api.ai-pixel.online/v1",
+  "model": "deepseek-v4.1-flash-1017",
+  "apiKey": "",
+  "rolePath": "flandre.md",
+  "personaExtraPath": "",
+  "_personaExtraPathComment": "留空表示关闭；启用 A/B 时可填写 flandre.persona-extra.md",
+  "personaCoreSections": [],
+  "_personaCoreSectionsComment": "人格内核稳定层段落，默认关闭（空数组）。只能填 identity / invariants / relationship / rhythm 的子集，最多 4 项，按固定顺序注入；填错或未知段落会在服务启动前报错，不会静默忽略。",
+  "memoryRetrieval": { "enabled": false, "adapter": "tail-window" },
+  "_memoryRetrievalComment": "记忆检索默认关闭（enabled:false，prompt 与改造前逐字节一致）。开启后 adapter 二选一：tail-window 原样带上最近记忆；lexical 在同一份 Memory 上做确定性词面匹配（不是语义检索）。其它取值会在启动前报错，不会静默降级。",
+  "memoryLayoutVersion": 1,
+  "_memoryLayoutVersionComment": "记忆布局：1 = 兼容旧版 data/people.json + turns.jsonl（默认，行为不变）；2 = 读写 data/memory/ 的分层存储，必须先完成 v1→v2 迁移。只接受数字 1 或 2（字符串会被拒绝）；选 2 但迁移未完成/存储损坏时启动会明确失败，不会用空记忆假装成功。",
+  "dataDir": "data",
+  "temperature": 0.85,
+  "maxTokens": 500,
+  "maxInputChars": 12000,
+  "_maxInputCharsComment": "请求体上限（字符）。system 预算默认为 0.55×maxInputChars；超额时按最近对话、记忆、处境、任务引用回收。promptLayerQuotas 可额外启用分层份额，固定人格始终保留。",
+  "promptLayerQuotas": false,
+  "names": [
+    "芙兰",
+    "芙兰朵露",
+    "芙芙"
+  ],
+  "keywords": [],
+  "ownerIds": [
+    "2167410295"
+  ],
+  "onebot": {
+    "wsUrl": "ws://127.0.0.1:3001",
+    "httpUrl": "http://127.0.0.1:3000",
+    "accessToken": "",
+    "wsAccessToken": ""
+  },
+  "wake": {
+    "groupAtOnly": true,
+    "probability": 0.03,
+    "privateWindowMs": 1500,
+    "groupWindowMs": 6000,
+    "maxBatchItems": 8,
+    "maxPendingTurns": 8,
+    "maxScheduledTasks": 32,
+    "followup": {
+      "enabled": true,
+      "maxPerDay": 1,
+      "cooldownMs": 86400000,
+      "quietHours": [23, 8]
+    }
+  },
+  "presenceQQ": {
+    "enabled": false,
+    "minGapMs": 900000,
+    "quietHours": [
+      23,
+      7
+    ],
+    "maxPerDay": 2
+  },
+  "_presenceQQComment": "QQ 在场主动消息：默认关闭（C-P2，B 门槛与真实 QQ 验收通过前不允许打开）。enabled=false 时完全不构造 presence、不建状态文件、不发消息。开启后只走 Humanizer/OneBot 真实回执：sent 才代表确认送达，accepted 只占每日额度；冷却/日上限/写前日志跨重启（data/presence-qq-state.json，与 Web 的 presence-web-state.json 分开）。可选 ownerId 指定唯一 owner 私聊；ownerIds 多于一个时必须显式指定，否则 presence 不启动。非法配置在启动前直接报错，不会静默降级。",
+  "humanize": {
+    "enabled": true,
+    "msPerChar": 55,
+    "minMs": 700,
+    "maxMs": 4200,
+    "jitter": 0.2,
+    "burstMax": 4,
+    "gapRange": [
+      500,
+      1800
+    ],
+    "longGapChance": 0.12,
+    "longGapRange": [
+      1800,
+      5000
+    ]
+  }
+}

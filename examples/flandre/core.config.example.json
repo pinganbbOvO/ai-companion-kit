@@ -1,0 +1,13 @@
+{
+  "baseUrl": "",
+  "model": "",
+  "apiKey": "",
+  "dataDir": "data",
+  "rolePath": "flandre.md",
+  "memoryLayoutVersion": 1,
+  "memoryIdentityBindings": {
+    "cli": {},
+    "qq": {},
+    "web": {}
+  }
+}

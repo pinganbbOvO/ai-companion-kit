@@ -1,0 +1,29 @@
+name: code-docs
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-docs-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  implementation-docs-paired:
+    name: implementation docs paired
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: checkout pull request
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: require generated docs with implementation changes
+        run: node scripts/code-docs.mjs check --base "${{ github.event.pull_request.base.sha }}"

@@ -1,0 +1,11 @@
+[project]
+name = "ai-companion-code-docs"
+version = "0.1.0"
+description = "Pinned CodeWiki environment for generated repository developer documentation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "codewiki @ git+https://github.com/FSoft-AI4Code/CodeWiki.git@bfa95b6b201a12164e8713d4a802639a1c9a6dbe",
+]
+
+[tool.uv]
+package = false

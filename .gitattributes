@@ -4,3 +4,4 @@
 # -text = 不做任何换行转换，存进去什么样、拿出来就什么样。
 *.bat -text
 *.cmd -text
+scripts/code-docs-wsl.sh text eol=lf

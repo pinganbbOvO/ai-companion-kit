@@ -1,0 +1,261 @@
+{
+  "command": "node scripts/verify.mjs --json",
+  "exitCode": 1,
+  "result": {
+    "root": "D:\\2024_code\\Apython_code\\ai-companion-kit",
+    "mode": "full",
+    "partial": false,
+    "partialReasons": [],
+    "discoveredTestFiles": 77,
+    "discoveryErrors": [],
+    "groups": [
+      {
+        "dir": "examples/flandre/test",
+        "files": [
+          "examples/flandre/test/companion-status-presence-api.test.mjs",
+          "examples/flandre/test/followup-restart.test.mjs",
+          "examples/flandre/test/i06-shared-entry-wiring.test.mjs",
+          "examples/flandre/test/lexical-retrieval-wiring.test.mjs",
+          "examples/flandre/test/local-core-integration.test.mjs",
+          "examples/flandre/test/memory-qq-wiring.test.mjs",
+          "examples/flandre/test/persona-web-wiring.test.mjs",
+          "examples/flandre/test/presence-ui.test.mjs",
+          "examples/flandre/test/presence-web-wiring.test.mjs",
+          "examples/flandre/test/qq-alignment.test.mjs",
+          "examples/flandre/test/qq-context-budget-wiring.test.mjs",
+          "examples/flandre/test/qq-model-failure.test.mjs",
+          "examples/flandre/test/qq-presence-wiring.test.mjs",
+          "examples/flandre/test/qq-scope-guard.test.mjs",
+          "examples/flandre/test/qq-task-admin.test.mjs",
+          "examples/flandre/test/qq-workflow.test.mjs",
+          "examples/flandre/test/server-workflow.test.mjs",
+          "examples/flandre/test/task-admin-tools.test.mjs",
+          "examples/flandre/test/task-outcome-wiring.test.mjs",
+          "examples/flandre/test/web-presence-persistence.test.mjs"
+        ],
+        "fileCount": 20,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "counts": {
+          "tests": 309,
+          "pass": 309,
+          "fail": 0,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "violations": [],
+        "ok": true,
+        "tail": "ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 1034.3394"
+      },
+      {
+        "dir": "packages/companion/test",
+        "files": [
+          "packages/companion/test/agent-loop-coalesce.test.mjs",
+          "packages/companion/test/agent-loop-inbox.test.mjs",
+          "packages/companion/test/agent-loop-lifecycle-host.test.mjs",
+          "packages/companion/test/agent-loop-lifecycle.test.mjs",
+          "packages/companion/test/agent-loop-maintenance-integration.test.mjs",
+          "packages/companion/test/brain-context-budget.test.mjs",
+          "packages/companion/test/brain-recent-budget.test.mjs",
+          "packages/companion/test/brain-tools.test.mjs",
+          "packages/companion/test/context-budget.test.mjs",
+          "packages/companion/test/followup-policy.test.mjs",
+          "packages/companion/test/inbox-window.test.mjs",
+          "packages/companion/test/inbox.test.mjs",
+          "packages/companion/test/lifecycle.test.mjs",
+          "packages/companion/test/maintenance-job-handler.test.mjs",
+          "packages/companion/test/maintenance-learning-dataset.test.mjs",
+          "packages/companion/test/media-contracts.test.mjs",
+          "packages/companion/test/media-pipeline.test.mjs",
+          "packages/companion/test/memory-actions.test.mjs",
+          "packages/companion/test/memory-adapter.test.mjs",
+          "packages/companion/test/memory-contract.test.mjs",
+          "packages/companion/test/memory-lexical-adapter.test.mjs",
+          "packages/companion/test/memory-migrate.test.mjs",
+          "packages/companion/test/memory-privacy.test.mjs",
+          "packages/companion/test/memory-prompt-budget.test.mjs",
+          "packages/companion/test/memory-regression.test.mjs",
+          "packages/companion/test/memory-retrieval-wiring.test.mjs",
+          "packages/companion/test/memory-v2.test.mjs",
+          "packages/companion/test/persona-core-integration.test.mjs",
+          "packages/companion/test/presence-interaction.test.mjs",
+          "packages/companion/test/presence-persistence.test.mjs",
+          "packages/companion/test/presence-qq-adapter.test.mjs",
+          "packages/companion/test/presence-runtime.test.mjs",
+          "packages/companion/test/presence-session.test.mjs",
+          "packages/companion/test/presence.test.mjs",
+          "packages/companion/test/proactive-decision.test.mjs",
+          "packages/companion/test/reply-alignment.test.mjs",
+          "packages/companion/test/role-dialogue.test.mjs",
+          "packages/companion/test/shared-core-window-context.test.mjs",
+          "packages/companion/test/tool-confirmation.test.mjs",
+          "packages/companion/test/tool-registry.test.mjs",
+          "packages/companion/test/transport-onebot.test.mjs"
+        ],
+        "fileCount": 41,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "counts": {
+          "tests": 494,
+          "pass": 494,
+          "fail": 0,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "violations": [],
+        "ok": true,
+        "tail": "ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 9301.105"
+      },
+      {
+        "dir": "packages/own-life/test",
+        "files": [
+          "packages/own-life/test/own-life.test.mjs"
+        ],
+        "fileCount": 1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "violations": [],
+        "ok": true,
+        "tail": "ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 63.0466"
+      },
+      {
+        "dir": "scripts",
+        "files": [
+          "scripts/check-patterns.test.mjs",
+          "scripts/ci-workflow.test.mjs",
+          "scripts/eval-flandre-persona-ab.test.mjs",
+          "scripts/flandre-test-dashboard.test.mjs",
+          "scripts/memory-restore-drill.test.mjs",
+          "scripts/sanitization-gate.test.mjs",
+          "scripts/secret-gate.test.mjs",
+          "scripts/verify-entry.test.mjs"
+        ],
+        "fileCount": 8,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "counts": {
+          "tests": 51,
+          "pass": 50,
+          "fail": 1,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "violations": [],
+        "ok": false,
+        "tail": "        at withDashboard (file:///D:/2024_code/Apython_code/ai-companion-kit/scripts/flandre-test-dashboard.test.mjs:27:18) |         at process.processTicksAndRejections (node:internal/process/task_queues:104:5) |   }"
+      },
+      {
+        "dir": "scripts/acceptance",
+        "files": [
+          "scripts/acceptance/acceptance.test.mjs",
+          "scripts/acceptance/git-diff-coverage.test.mjs",
+          "scripts/acceptance/http-attempt-gate.test.mjs",
+          "scripts/acceptance/matrix.test.mjs",
+          "scripts/acceptance/real-qq-checklist-contract.test.mjs",
+          "scripts/acceptance/t9-reminder.test.mjs"
+        ],
+        "fileCount": 6,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "counts": {
+          "tests": 67,
+          "pass": 67,
+          "fail": 0,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "violations": [],
+        "ok": true,
+        "tail": "ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 5175.3339"
+      },
+      {
+        "dir": "scripts/eval-cases",
+        "files": [
+          "scripts/eval-cases/eval-cases.test.mjs"
+        ],
+        "fileCount": 1,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "counts": {
+          "tests": 26,
+          "pass": 26,
+          "fail": 0,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "violations": [],
+        "ok": true,
+        "tail": "ℹ skipped 0 | ℹ todo 0 | ℹ duration_ms 7545.8988"
+      }
+    ],
+    "check": {
+      "exitCode": 0,
+      "counts": {
+        "pass": 226,
+        "fail": 0,
+        "warn": 18
+      },
+      "ok": true,
+      "warnings": [
+        "docs/完整教程-从零搭一只小鲸鱼.md:176 命中「疑似本机绝对路径」(windows-path ×7) ← 已在基线",
+        "docs/小黑盒/01-主帖.txt:7 命中「疑似 QQ 号（10~11 位数字）」(qq-number ×1) ← 已在基线",
+        "docs/小黑盒/04-教程下.txt:17 命中「疑似本机绝对路径」(windows-path ×3) ← 已在基线",
+        "docs/小黑盒/05-发布指南.txt:29 命中「疑似本机绝对路径」(windows-path ×4) ← 已在基线",
+        "docs/小黑盒/07-进阶版.txt:73 命中「疑似本机绝对路径」(windows-path ×1) ← 已在基线",
+        "docs/小黑盒/08-进阶01-日记.txt:74 命中「疑似本机绝对路径」(windows-path ×6) ← 已在基线",
+        "docs/小黑盒/10-从SnowLuma到桥接-逐步.md:256 命中「疑似 QQ 号（10~11 位数字）」(qq-number ×7) ← 已在基线",
+        "docs/小黑盒/10-从SnowLuma到桥接-逐步.md:357 命中「疑似本机绝对路径」(windows-path ×5) ← 已在基线",
+        "docs/小黑盒/11-完整视频教程-施工总表.md:38 命中「疑似 QQ 号（10~11 位数字）」(qq-number ×2) ← 已在基线",
+        "docs/快速开始-15分钟跑起来.md:236 命中「疑似本机绝对路径」(windows-path ×1) ← 已在基线",
+        "docs/让AI帮你装-不用懂代码.md:19 命中「疑似本机绝对路径」(windows-path ×2) ← 已在基线",
+        "examples/flandre/qq.config.example.json:27 命中「疑似 QQ 号（10~11 位数字）」(qq-number ×1) ← 已在基线",
+        "packages/own-life/src/own-life.js:15 命中「疑似 QQ 号（10~11 位数字）」(qq-number ×1) ← 已在基线",
+        "packages/own-life/test/own-life.test.mjs:21 命中「疑似 QQ 号（10~11 位数字）」(qq-number ×2) ← 已在基线",
+        "packages/phone-mcp/README.md:46 命中「疑似本机绝对路径」(windows-path ×1) ← 已在基线",
+        "packages/phone-mcp/src/phone-mcp.js:41 命中「疑似本机绝对路径」(windows-path ×2) ← 已在基线",
+        "packages/qzone-mcp/README.md:71 命中「疑似本机绝对路径」(windows-path ×4) ← 已在基线",
+        "packages/qzone-mcp/src/qzone-mcp.js:36 命中「疑似本机绝对路径」(windows-path ×3) ← 已在基线"
+      ],
+      "baseline": {
+        "newWarnings": null,
+        "baselineMatched": null
+      }
+    },
+    "docs": {
+      "problems": [],
+      "checked": 35,
+      "files": [
+        "AGENTS.md",
+        "docs/README.md",
+        "docs/architecture.md",
+        "docs/quality-baseline.md",
+        "docs/capability-matrix.md"
+      ]
+    },
+    "ok": false,
+    "limitations": [
+      "离线校验：不调用真实模型、不发送 QQ/Web 消息、不读私人记忆与本地真实配置。",
+      "结构检查（语法/导入/脱敏/文档链接）不等于真实行为验证。",
+      "全量模式：skipped/todo/cancelled 必须为 0。"
+    ]
+  }
+}

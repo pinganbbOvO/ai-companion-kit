@@ -1,0 +1,504 @@
+{
+    "build_verification_and_runtime_bootstrap": {
+        "path": "packages/companion",
+        "components": [
+            ".github/workflows/ci.yml::aggregate",
+            ".github/workflows/ci.yml::ci.yml",
+            ".github/workflows/ci.yml::verify",
+            ".github/workflows/code-docs.yml::code-docs.yml",
+            ".github/workflows/code-docs.yml::implementation-docs-paired",
+            "package.json::check",
+            "package.json::demo",
+            "package.json::docs:check",
+            "package.json::docs:config",
+            "package.json::docs:generate",
+            "package.json::package.json",
+            "package.json::phone",
+            "package.json::phone:test",
+            "package.json::qzone",
+            "package.json::qzone:test",
+            "package.json::test",
+            "package.json::verify",
+            "tools/codewiki/pyproject.toml::pyproject.toml",
+            "tools/install-node.ps1::install-node.ps1",
+            "packages/companion/package.json::check",
+            "packages/companion/package.json::diary",
+            "packages/companion/package.json::diary:auto",
+            "packages/companion/package.json::dry",
+            "packages/companion/package.json::package.json",
+            "packages/companion/package.json::start",
+            "packages/companion/src/index.js::main",
+            "packages/companion/src/lib.js::__file__"
+        ],
+        "children": {
+            "repository_build_ci_and_documentation": {
+                "path": "",
+                "components": [
+                    ".github/workflows/ci.yml::aggregate",
+                    ".github/workflows/ci.yml::ci.yml",
+                    ".github/workflows/ci.yml::verify",
+                    ".github/workflows/code-docs.yml::code-docs.yml",
+                    ".github/workflows/code-docs.yml::implementation-docs-paired",
+                    "package.json::check",
+                    "package.json::demo",
+                    "package.json::docs:check",
+                    "package.json::docs:config",
+                    "package.json::docs:generate",
+                    "package.json::package.json",
+                    "package.json::phone",
+                    "package.json::phone:test",
+                    "package.json::qzone",
+                    "package.json::qzone:test",
+                    "package.json::test",
+                    "package.json::verify",
+                    "tools/codewiki/pyproject.toml::pyproject.toml",
+                    "tools/install-node.ps1::install-node.ps1"
+                ],
+                "children": {}
+            },
+            "companion_package_and_entry_points": {
+                "path": "packages/companion",
+                "components": [
+                    "packages/companion/package.json::check",
+                    "packages/companion/package.json::diary",
+                    "packages/companion/package.json::diary:auto",
+                    "packages/companion/package.json::dry",
+                    "packages/companion/package.json::package.json",
+                    "packages/companion/package.json::start",
+                    "packages/companion/src/index.js::main",
+                    "packages/companion/src/lib.js::__file__"
+                ],
+                "children": {}
+            }
+        }
+    },
+    "conversation_processing_and_delivery": {
+        "path": "packages/companion/src",
+        "components": [
+            "packages/companion/src/agent-loop.js::AgentLoop",
+            "packages/companion/src/agent-loop.js::validScheduledTask",
+            "packages/companion/src/conversation-window.js::ConversationWindow",
+            "packages/companion/src/inbox.js::describeEvent",
+            "packages/companion/src/actions.js::parseRelativeReminder",
+            "packages/companion/src/brain.js::onAbort",
+            "packages/companion/src/brain.js::recentOptions",
+            "packages/companion/src/brain.js::toBudgetRecord",
+            "packages/companion/src/context-budget.js::assertBudgetable",
+            "packages/companion/src/layer-quota.js::applyLayerQuotas",
+            "packages/companion/src/role.js::Role",
+            "packages/companion/src/humanize.js::Humanizer",
+            "packages/companion/src/reply-alignment.js::anchorOf",
+            "packages/companion/src/reply-alignment.js::createSendPacer",
+            "packages/companion/src/reply-alignment.js::detectRepairIntent",
+            "packages/companion/src/reply-alignment.js::planOutbound",
+            "packages/companion/src/transport-onebot.js::OneBot",
+            "packages/companion/src/media/capabilities.js::probeMediaCapabilities",
+            "packages/companion/src/media/contracts.js::byteLength",
+            "packages/companion/src/media/offline-stub.js::createOfflineAsrStub",
+            "packages/companion/src/media/offline-stub.js::createOfflineTtsStub",
+            "packages/companion/src/media/offline-stub.js::onAbort",
+            "packages/companion/src/media/pipeline.js::ingestAudio",
+            "packages/companion/src/media/pipeline.js::readAttachmentMetadata",
+            "packages/companion/src/media/pipeline.js::renderVoice",
+            "packages/companion/src/media/store.js::auditEntries",
+            "packages/companion/src/media/store.js::createMediaStore",
+            "packages/companion/src/media/store.js::list",
+            "packages/companion/src/media/store.js::stats"
+        ],
+        "children": {
+            "conversation_turns_and_scheduling": {
+                "path": "packages/companion/src",
+                "components": [
+                    "packages/companion/src/agent-loop.js::AgentLoop",
+                    "packages/companion/src/agent-loop.js::validScheduledTask",
+                    "packages/companion/src/conversation-window.js::ConversationWindow",
+                    "packages/companion/src/inbox.js::describeEvent"
+                ],
+                "children": {}
+            },
+            "model_persona_and_prompt_budget": {
+                "path": "packages/companion/src",
+                "components": [
+                    "packages/companion/src/actions.js::parseRelativeReminder",
+                    "packages/companion/src/brain.js::onAbort",
+                    "packages/companion/src/brain.js::recentOptions",
+                    "packages/companion/src/brain.js::toBudgetRecord",
+                    "packages/companion/src/context-budget.js::assertBudgetable",
+                    "packages/companion/src/layer-quota.js::applyLayerQuotas",
+                    "packages/companion/src/role.js::Role"
+                ],
+                "children": {}
+            },
+            "reply_planning_and_delivery": {
+                "path": "packages/companion/src",
+                "components": [
+                    "packages/companion/src/humanize.js::Humanizer",
+                    "packages/companion/src/reply-alignment.js::anchorOf",
+                    "packages/companion/src/reply-alignment.js::createSendPacer",
+                    "packages/companion/src/reply-alignment.js::detectRepairIntent",
+                    "packages/companion/src/reply-alignment.js::planOutbound",
+                    "packages/companion/src/transport-onebot.js::OneBot"
+                ],
+                "children": {}
+            },
+            "media_and_voice_pipeline": {
+                "path": "packages/companion/src/media",
+                "components": [
+                    "packages/companion/src/media/capabilities.js::probeMediaCapabilities",
+                    "packages/companion/src/media/contracts.js::byteLength",
+                    "packages/companion/src/media/offline-stub.js::createOfflineAsrStub",
+                    "packages/companion/src/media/offline-stub.js::createOfflineTtsStub",
+                    "packages/companion/src/media/offline-stub.js::onAbort",
+                    "packages/companion/src/media/pipeline.js::ingestAudio",
+                    "packages/companion/src/media/pipeline.js::readAttachmentMetadata",
+                    "packages/companion/src/media/pipeline.js::renderVoice",
+                    "packages/companion/src/media/store.js::auditEntries",
+                    "packages/companion/src/media/store.js::createMediaStore",
+                    "packages/companion/src/media/store.js::list",
+                    "packages/companion/src/media/store.js::stats"
+                ],
+                "children": {}
+            }
+        }
+    },
+    "memory_reflection_and_state_maintenance": {
+        "path": "packages/companion/src",
+        "components": [
+            "packages/companion/src/memory.js::cloneRecord",
+            "packages/companion/src/memory/lexical-adapter.js::compareCandidates",
+            "packages/companion/src/memory/lexical-adapter.js::createLexicalAdapter",
+            "packages/companion/src/memory/migrate.js::compareDiagnostics",
+            "packages/companion/src/memory/migrate.js::comparePlanItems",
+            "packages/companion/src/memory/migrate.js::deterministicReplyFor",
+            "packages/companion/src/memory/migrate.js::isPollutedMemoryTopic",
+            "packages/companion/src/memory/migrate.js::isPollutedUserMessage",
+            "packages/companion/src/memory/migrate.js::runCli",
+            "packages/companion/src/memory/privacy-rules.js::hasSecretPattern",
+            "packages/companion/src/memory/privacy-rules.js::redactSecrets",
+            "packages/companion/src/memory/prompt-budget.js::assemble",
+            "packages/companion/src/memory/record-contract.js::assertRecord",
+            "packages/companion/src/memory/record-contract.js::validateTombstone",
+            "packages/companion/src/memory/store.js::MemoryStore",
+            "packages/companion/src/memory/tail-window-adapter.js::compareCandidatesOldestFirst",
+            "packages/companion/src/memory/tail-window-adapter.js::stableHash",
+            "packages/companion/src/diary-author.js::composeDiary",
+            "packages/companion/src/diary.js::main",
+            "packages/companion/src/lifecycle.js::cloneState",
+            "packages/companion/src/maintenance/job-handler.js::blocked",
+            "packages/companion/src/maintenance/learning-dataset.js::summarizeLearningDatasetLedger"
+        ],
+        "children": {
+            "memory_storage_retrieval_and_privacy": {
+                "path": "packages/companion/src",
+                "components": [
+                    "packages/companion/src/memory.js::cloneRecord",
+                    "packages/companion/src/memory/lexical-adapter.js::compareCandidates",
+                    "packages/companion/src/memory/lexical-adapter.js::createLexicalAdapter",
+                    "packages/companion/src/memory/migrate.js::compareDiagnostics",
+                    "packages/companion/src/memory/migrate.js::comparePlanItems",
+                    "packages/companion/src/memory/migrate.js::deterministicReplyFor",
+                    "packages/companion/src/memory/migrate.js::isPollutedMemoryTopic",
+                    "packages/companion/src/memory/migrate.js::isPollutedUserMessage",
+                    "packages/companion/src/memory/migrate.js::runCli",
+                    "packages/companion/src/memory/privacy-rules.js::hasSecretPattern",
+                    "packages/companion/src/memory/privacy-rules.js::redactSecrets",
+                    "packages/companion/src/memory/prompt-budget.js::assemble",
+                    "packages/companion/src/memory/record-contract.js::assertRecord",
+                    "packages/companion/src/memory/record-contract.js::validateTombstone",
+                    "packages/companion/src/memory/store.js::MemoryStore",
+                    "packages/companion/src/memory/tail-window-adapter.js::compareCandidatesOldestFirst",
+                    "packages/companion/src/memory/tail-window-adapter.js::stableHash"
+                ],
+                "children": {
+                    "memory_storage_and_record_contract": {
+                        "components": [
+                            "packages/companion/src/memory.js::cloneRecord",
+                            "packages/companion/src/memory/record-contract.js::assertRecord",
+                            "packages/companion/src/memory/record-contract.js::validateTombstone",
+                            "packages/companion/src/memory/store.js::MemoryStore"
+                        ],
+                        "children": {}
+                    },
+                    "memory_retrieval_and_prompt_assembly": {
+                        "components": [
+                            "packages/companion/src/memory/lexical-adapter.js::compareCandidates",
+                            "packages/companion/src/memory/lexical-adapter.js::createLexicalAdapter",
+                            "packages/companion/src/memory/prompt-budget.js::assemble",
+                            "packages/companion/src/memory/tail-window-adapter.js::compareCandidatesOldestFirst",
+                            "packages/companion/src/memory/tail-window-adapter.js::stableHash"
+                        ],
+                        "children": {}
+                    },
+                    "memory_migration_and_cleanup": {
+                        "components": [
+                            "packages/companion/src/memory/migrate.js::compareDiagnostics",
+                            "packages/companion/src/memory/migrate.js::comparePlanItems",
+                            "packages/companion/src/memory/migrate.js::deterministicReplyFor",
+                            "packages/companion/src/memory/migrate.js::isPollutedMemoryTopic",
+                            "packages/companion/src/memory/migrate.js::isPollutedUserMessage",
+                            "packages/companion/src/memory/migrate.js::runCli",
+                            "packages/companion/src/memory/privacy-rules.js::hasSecretPattern",
+                            "packages/companion/src/memory/privacy-rules.js::redactSecrets"
+                        ],
+                        "children": {}
+                    }
+                }
+            },
+            "diary": {
+                "path": "packages/companion/src",
+                "components": [
+                    "packages/companion/src/diary-author.js::composeDiary",
+                    "packages/companion/src/diary.js::main"
+                ],
+                "children": {}
+            },
+            "lifecycle_and_internal_maintenance": {
+                "path": "packages/companion/src",
+                "components": [
+                    "packages/companion/src/lifecycle.js::cloneState",
+                    "packages/companion/src/maintenance/job-handler.js::blocked",
+                    "packages/companion/src/maintenance/learning-dataset.js::summarizeLearningDatasetLedger"
+                ],
+                "children": {}
+            }
+        }
+    },
+    "presence_and_proactive_engagement": {
+        "path": "packages",
+        "components": [
+            "packages/companion/src/presence-interaction.js::DEFAULT_NOW",
+            "packages/companion/src/presence-interaction.js::compareEvents",
+            "packages/companion/src/presence-interaction.js::createPresenceInteractionPolicy",
+            "packages/companion/src/presence-runtime.js::createPresenceRuntime",
+            "packages/companion/src/presence.js::DEFAULT_CLOCK",
+            "packages/companion/src/presence.js::createPresenceMonitor",
+            "packages/companion/src/presence.js::normalizeEvent",
+            "packages/companion/src/presence/persistence.js::createPresenceStateStore",
+            "packages/companion/src/presence/qq-adapter.js::createPresenceQQAdapter",
+            "packages/companion/src/presence/session.js::close",
+            "packages/companion/src/presence/session.js::createPresenceSession",
+            "packages/companion/src/presence/session.js::observe",
+            "packages/companion/src/presence/session.js::settle",
+            "scripts/flandre-presence-host.ps1::flandre-presence-host.ps1",
+            "packages/companion/src/followup-policy.js::classifyFollowupIntent",
+            "packages/companion/src/followup-policy.js::decideFollowup",
+            "packages/companion/src/followup-policy.js::isFollowupRefusal",
+            "packages/companion/src/followup-policy.js::isProactiveRecord",
+            "packages/companion/src/proactive-decision.js::validateProactiveDecision",
+            "packages/companion/src/wake.js::Waker",
+            "packages/own-life/package.json::package.json",
+            "packages/own-life/package.json::test",
+            "packages/own-life/src/own-life.js::createOwnLife",
+            "packages/own-life/src/own-life.js::start",
+            "packages/own-life/src/own-life.js::stop"
+        ],
+        "children": {
+            "presence_runtime_and_host_integration": {
+                "path": "",
+                "components": [
+                    "packages/companion/src/presence-interaction.js::DEFAULT_NOW",
+                    "packages/companion/src/presence-interaction.js::compareEvents",
+                    "packages/companion/src/presence-interaction.js::createPresenceInteractionPolicy",
+                    "packages/companion/src/presence-runtime.js::createPresenceRuntime",
+                    "packages/companion/src/presence.js::DEFAULT_CLOCK",
+                    "packages/companion/src/presence.js::createPresenceMonitor",
+                    "packages/companion/src/presence.js::normalizeEvent",
+                    "packages/companion/src/presence/persistence.js::createPresenceStateStore",
+                    "packages/companion/src/presence/qq-adapter.js::createPresenceQQAdapter",
+                    "packages/companion/src/presence/session.js::close",
+                    "packages/companion/src/presence/session.js::createPresenceSession",
+                    "packages/companion/src/presence/session.js::observe",
+                    "packages/companion/src/presence/session.js::settle",
+                    "scripts/flandre-presence-host.ps1::flandre-presence-host.ps1"
+                ],
+                "children": {
+                    "presence_monitoring_and_interaction": {
+                        "components": [
+                            "packages/companion/src/presence-interaction.js::DEFAULT_NOW",
+                            "packages/companion/src/presence-interaction.js::compareEvents",
+                            "packages/companion/src/presence-interaction.js::createPresenceInteractionPolicy",
+                            "packages/companion/src/presence.js::DEFAULT_CLOCK",
+                            "packages/companion/src/presence.js::createPresenceMonitor",
+                            "packages/companion/src/presence.js::normalizeEvent",
+                            "packages/companion/src/presence/session.js::close",
+                            "packages/companion/src/presence/session.js::createPresenceSession",
+                            "packages/companion/src/presence/session.js::observe",
+                            "packages/companion/src/presence/session.js::settle"
+                        ],
+                        "children": {}
+                    },
+                    "presence_runtime_and_adapters": {
+                        "components": [
+                            "packages/companion/src/presence-runtime.js::createPresenceRuntime",
+                            "packages/companion/src/presence/persistence.js::createPresenceStateStore",
+                            "packages/companion/src/presence/qq-adapter.js::createPresenceQQAdapter"
+                        ],
+                        "children": {}
+                    },
+                    "presence_host_script": {
+                        "components": [
+                            "scripts/flandre-presence-host.ps1::flandre-presence-host.ps1"
+                        ],
+                        "children": {}
+                    }
+                }
+            },
+            "wake_and_proactive_contact_policy": {
+                "path": "packages/companion/src",
+                "components": [
+                    "packages/companion/src/followup-policy.js::classifyFollowupIntent",
+                    "packages/companion/src/followup-policy.js::decideFollowup",
+                    "packages/companion/src/followup-policy.js::isFollowupRefusal",
+                    "packages/companion/src/followup-policy.js::isProactiveRecord",
+                    "packages/companion/src/proactive-decision.js::validateProactiveDecision",
+                    "packages/companion/src/wake.js::Waker"
+                ],
+                "children": {}
+            },
+            "legacy_own_life_scheduler": {
+                "path": "packages/own-life",
+                "components": [
+                    "packages/own-life/package.json::package.json",
+                    "packages/own-life/package.json::test",
+                    "packages/own-life/src/own-life.js::createOwnLife",
+                    "packages/own-life/src/own-life.js::start",
+                    "packages/own-life/src/own-life.js::stop"
+                ],
+                "children": {}
+            }
+        }
+    },
+    "external_tools_and_action_controls": {
+        "path": "packages",
+        "components": [
+            "packages/companion/src/tools/confirmation.js::audit",
+            "packages/companion/src/tools/confirmation.js::createConfirmationBroker",
+            "packages/companion/src/tools/confirmation.js::pending",
+            "packages/companion/src/tools/confirmation.js::request",
+            "packages/companion/src/tools/registry.js::ToolRegistry",
+            "packages/companion/src/tools/registry.js::digestArgs",
+            "packages/companion/src/tools/stubs.js::createOfflineToolStubs",
+            "packages/phone-mcp/package.json::package.json",
+            "packages/phone-mcp/package.json::selftest",
+            "packages/phone-mcp/package.json::start",
+            "packages/phone-mcp/src/ncm.js::comments",
+            "packages/phone-mcp/src/ncm.js::control",
+            "packages/phone-mcp/src/ncm.js::earsReport",
+            "packages/phone-mcp/src/ncm.js::fmt",
+            "packages/phone-mcp/src/ncm.js::inbox",
+            "packages/phone-mcp/src/ncm.js::lyricText",
+            "packages/phone-mcp/src/ncm.js::msgUsers",
+            "packages/phone-mcp/src/ncm.js::playSong",
+            "packages/phone-mcp/src/ncm.js::postComment",
+            "packages/phone-mcp/src/ncm.js::roomControl",
+            "packages/phone-mcp/src/ncm.js::search",
+            "packages/phone-mcp/src/ncm.js::sendPrivate",
+            "packages/phone-mcp/src/phone-mcp.js::bad",
+            "packages/phone-mcp/src/phone-mcp.js::commentRateCheck",
+            "packages/phone-mcp/src/phone-mcp.js::composerOpen",
+            "packages/phone-mcp/src/phone-mcp.js::ensureIme",
+            "packages/phone-mcp/src/phone-mcp.js::fail",
+            "packages/phone-mcp/src/phone-mcp.js::findAdb",
+            "packages/phone-mcp/src/phone-mcp.js::fmt",
+            "packages/phone-mcp/src/phone-mcp.js::htmlToText",
+            "packages/phone-mcp/src/phone-mcp.js::loadMacros",
+            "packages/phone-mcp/src/phone-mcp.js::norm",
+            "packages/phone-mcp/src/phone-mcp.js::qzoneRateCheck",
+            "packages/phone-mcp/src/phone-mcp.js::rateCheck",
+            "packages/phone-mcp/src/phone-mcp.js::run",
+            "packages/phone-mcp/src/phone-mcp.js::runFfmpeg",
+            "packages/phone-mcp/src/phone-mcp.js::saveMacros",
+            "packages/phone-mcp/src/phone-mcp.js::shell",
+            "packages/phone-mcp/src/phone-mcp.js::snowluma",
+            "packages/phone-mcp/src/phone-mcp.js::text",
+            "packages/phone-mcp/src/phone-mcp.js::visitRateCheck",
+            "packages/qzone-mcp/package.json::package.json",
+            "packages/qzone-mcp/package.json::selftest",
+            "packages/qzone-mcp/package.json::start",
+            "packages/qzone-mcp/src/qzone-mcp.js::fail",
+            "packages/qzone-mcp/src/qzone-mcp.js::htmlToText",
+            "packages/qzone-mcp/src/qzone-mcp.js::isDir",
+            "packages/qzone-mcp/src/qzone-mcp.js::makeLimiter",
+            "packages/qzone-mcp/src/qzone-mcp.js::resolveImage",
+            "packages/qzone-mcp/src/qzone-mcp.js::snowluma",
+            "packages/qzone-mcp/src/qzone-mcp.js::text",
+            "packages/qzone/package.json::dry",
+            "packages/qzone/package.json::open",
+            "packages/qzone/package.json::package.json"
+        ],
+        "children": {
+            "tool_registry_and_confirmation": {
+                "path": "packages/companion/src/tools",
+                "components": [
+                    "packages/companion/src/tools/confirmation.js::audit",
+                    "packages/companion/src/tools/confirmation.js::createConfirmationBroker",
+                    "packages/companion/src/tools/confirmation.js::pending",
+                    "packages/companion/src/tools/confirmation.js::request",
+                    "packages/companion/src/tools/registry.js::ToolRegistry",
+                    "packages/companion/src/tools/registry.js::digestArgs",
+                    "packages/companion/src/tools/stubs.js::createOfflineToolStubs"
+                ],
+                "children": {}
+            },
+            "phone_mcp_and_music_integration": {
+                "path": "packages/phone-mcp",
+                "components": [
+                    "packages/phone-mcp/package.json::package.json",
+                    "packages/phone-mcp/package.json::selftest",
+                    "packages/phone-mcp/package.json::start",
+                    "packages/phone-mcp/src/ncm.js::comments",
+                    "packages/phone-mcp/src/ncm.js::control",
+                    "packages/phone-mcp/src/ncm.js::earsReport",
+                    "packages/phone-mcp/src/ncm.js::fmt",
+                    "packages/phone-mcp/src/ncm.js::inbox",
+                    "packages/phone-mcp/src/ncm.js::lyricText",
+                    "packages/phone-mcp/src/ncm.js::msgUsers",
+                    "packages/phone-mcp/src/ncm.js::playSong",
+                    "packages/phone-mcp/src/ncm.js::postComment",
+                    "packages/phone-mcp/src/ncm.js::roomControl",
+                    "packages/phone-mcp/src/ncm.js::search",
+                    "packages/phone-mcp/src/ncm.js::sendPrivate",
+                    "packages/phone-mcp/src/phone-mcp.js::bad",
+                    "packages/phone-mcp/src/phone-mcp.js::commentRateCheck",
+                    "packages/phone-mcp/src/phone-mcp.js::composerOpen",
+                    "packages/phone-mcp/src/phone-mcp.js::ensureIme",
+                    "packages/phone-mcp/src/phone-mcp.js::fail",
+                    "packages/phone-mcp/src/phone-mcp.js::findAdb",
+                    "packages/phone-mcp/src/phone-mcp.js::fmt",
+                    "packages/phone-mcp/src/phone-mcp.js::htmlToText",
+                    "packages/phone-mcp/src/phone-mcp.js::loadMacros",
+                    "packages/phone-mcp/src/phone-mcp.js::norm",
+                    "packages/phone-mcp/src/phone-mcp.js::qzoneRateCheck",
+                    "packages/phone-mcp/src/phone-mcp.js::rateCheck",
+                    "packages/phone-mcp/src/phone-mcp.js::run",
+                    "packages/phone-mcp/src/phone-mcp.js::runFfmpeg",
+                    "packages/phone-mcp/src/phone-mcp.js::saveMacros",
+                    "packages/phone-mcp/src/phone-mcp.js::shell",
+                    "packages/phone-mcp/src/phone-mcp.js::snowluma",
+                    "packages/phone-mcp/src/phone-mcp.js::text",
+                    "packages/phone-mcp/src/phone-mcp.js::visitRateCheck"
+                ],
+                "children": {}
+            },
+            "qzone_mcp": {
+                "path": "packages",
+                "components": [
+                    "packages/qzone-mcp/package.json::package.json",
+                    "packages/qzone-mcp/package.json::selftest",
+                    "packages/qzone-mcp/package.json::start",
+                    "packages/qzone-mcp/src/qzone-mcp.js::fail",
+                    "packages/qzone-mcp/src/qzone-mcp.js::htmlToText",
+                    "packages/qzone-mcp/src/qzone-mcp.js::isDir",
+                    "packages/qzone-mcp/src/qzone-mcp.js::makeLimiter",
+                    "packages/qzone-mcp/src/qzone-mcp.js::resolveImage",
+                    "packages/qzone-mcp/src/qzone-mcp.js::snowluma",
+                    "packages/qzone-mcp/src/qzone-mcp.js::text",
+                    "packages/qzone/package.json::dry",
+                    "packages/qzone/package.json::open",
+                    "packages/qzone/package.json::package.json"
+                ],
+                "children": {}
+            }
+        }
+    }
+}

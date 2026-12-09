@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "note": "逐条告警基线：新告警失败、命中次数变化失败、过期条目失败。用 node scripts/check.mjs --print-warning-baseline 生成，内容须人工审查后再提交",
+  "generatedAt": "2026-11-28",
+  "entries": [
+    {
+      "ruleId": "qq-number",
+      "file": "docs/小黑盒/01-主帖.txt",
+      "count": 1
+    },
+    {
+      "ruleId": "qq-number",
+      "file": "docs/小黑盒/10-从SnowLuma到桥接-逐步.md",
+      "count": 7
+    },
+    {
+      "ruleId": "qq-number",
+      "file": "docs/小黑盒/11-完整视频教程-施工总表.md",
+      "count": 2
+    },
+    {
+      "ruleId": "qq-number",
+      "file": "examples/flandre/qq.config.example.json",
+      "count": 1
+    },
+    {
+      "ruleId": "qq-number",
+      "file": "packages/own-life/src/own-life.js",
+      "count": 1
+    },
+    {
+      "ruleId": "qq-number",
+      "file": "packages/own-life/test/own-life.test.mjs",
+      "count": 2
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/codewiki/external_tools_and_action_controls/qzone_mcp.md",
+      "count": 3
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/快速开始-15分钟跑起来.md",
+      "count": 1
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/让AI帮你装-不用懂代码.md",
+      "count": 2
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/完整教程-从零搭一只小鲸鱼.md",
+      "count": 7
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/小黑盒/04-教程下.txt",
+      "count": 3
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/小黑盒/05-发布指南.txt",
+      "count": 4
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/小黑盒/07-进阶版.txt",
+      "count": 1
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/小黑盒/08-进阶01-日记.txt",
+      "count": 6
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "docs/小黑盒/10-从SnowLuma到桥接-逐步.md",
+      "count": 5
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "packages/phone-mcp/README.md",
+      "count": 1
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "packages/phone-mcp/src/phone-mcp.js",
+      "count": 2
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "packages/qzone-mcp/README.md",
+      "count": 4
+    },
+    {
+      "ruleId": "windows-path",
+      "file": "packages/qzone-mcp/src/qzone-mcp.js",
+      "count": 3
+    }
+  ]
+}

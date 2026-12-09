@@ -1,0 +1,264 @@
+{
+  "kind": "planning-document-validation",
+  "date": "2026-11-28",
+  "command": "PowerShell inline JavaScript piped to node --input-type=module",
+  "taskCounts": {
+    "current": 26,
+    "deferred": 5,
+    "realAndUserGates": 4,
+    "total": 35
+  },
+  "packMarkdownFiles": 40,
+  "localLinksChecked": 112,
+  "externalArchivedReferences": [
+    {
+      "source": "docs/maintenance/roadmap-sop-queue.md",
+      "target": "/D:/2024_code/OpenSourceProjects/LoopForge/data/maintenance-sops/runs/run-1795440085612256374/delivery-full.json",
+      "status": "external-archive-not-verified"
+    },
+    {
+      "source": "docs/maintenance/roadmap-sop-queue.md",
+      "target": "/C:/Users/wmc/AppData/Local/LoopForge/maintenance-sops/evidence/flandre-okr-20261123/p0-06b-20261123-ee0b19/receipt.json",
+      "status": "external-archive-not-verified"
+    },
+    {
+      "source": "docs/maintenance/roadmap-sop-queue.md",
+      "target": "/C:/Users/wmc/AppData/Local/LoopForge/maintenance-sops/evidence/flandre-okr-20261123/p0-06c-ci-draft/flandre-source-candidate.yml",
+      "status": "external-archive-not-verified"
+    },
+    {
+      "source": "docs/maintenance/roadmap-sop-queue.md",
+      "target": "/C:/Users/wmc/AppData/Local/LoopForge/maintenance-sops/evidence/flandre-okr-20261123/p0-06c-ci-draft/local-workflow-receipt.json",
+      "status": "external-archive-not-verified"
+    },
+    {
+      "source": "docs/maintenance/roadmap-sop-queue.md",
+      "target": "/C:/Users/wmc/AppData/Local/LoopForge/maintenance-sops/evidence/flandre-okr-20261123/p0-06c-ci-draft/lock-review.json",
+      "status": "external-archive-not-verified"
+    }
+  ],
+  "productCharterBulletsMapped": 24,
+  "hardDependencyEdges": 64,
+  "fMermaidEdges": 44,
+  "dependencyGraphAcyclic": true,
+  "taskShapeChecks": 35,
+  "newTestPathsCheckedAbsent": 25,
+  "sharedFiles": [
+    {
+      "file": "packages/companion/src/core/local-service.js",
+      "owners": [
+        "F18",
+        "F25"
+      ],
+      "ordered": true
+    },
+    {
+      "file": "examples/flandre/host.js",
+      "owners": [
+        "F18",
+        "F25"
+      ],
+      "ordered": true
+    },
+    {
+      "file": "examples/flandre/cli.js",
+      "owners": [
+        "F19",
+        "F25"
+      ],
+      "ordered": true
+    },
+    {
+      "file": "examples/flandre/qq.js",
+      "owners": [
+        "F20",
+        "F24"
+      ],
+      "ordered": true
+    },
+    {
+      "file": "examples/flandre/qq.config.example.json",
+      "owners": [
+        "F20",
+        "F24"
+      ],
+      "ordered": true
+    },
+    {
+      "file": "examples/flandre/server.js",
+      "owners": [
+        "F21",
+        "F25"
+      ],
+      "ordered": true
+    },
+    {
+      "file": "examples/flandre/index.html",
+      "owners": [
+        "F21",
+        "F25"
+      ],
+      "ordered": true
+    }
+  ],
+  "whitespaceFilesChecked": 40,
+  "credentialFilesChecked": 40,
+  "existingDocsStructure": {
+    "files": 5,
+    "references": 39,
+    "problems": 0
+  },
+  "dependencies": {
+    "F01": [],
+    "F02": [],
+    "F03": [
+      "F02"
+    ],
+    "F04": [
+      "F02",
+      "F03"
+    ],
+    "F05": [],
+    "F06": [
+      "F02"
+    ],
+    "F07": [
+      "F04",
+      "F05"
+    ],
+    "F08": [
+      "F03",
+      "F07"
+    ],
+    "F09": [
+      "F05",
+      "F06"
+    ],
+    "F10": [
+      "F05",
+      "F06"
+    ],
+    "F11": [
+      "F06"
+    ],
+    "F12": [
+      "F09",
+      "F10",
+      "F11"
+    ],
+    "F13": [
+      "F08",
+      "F12"
+    ],
+    "F14": [
+      "F01",
+      "F02"
+    ],
+    "F15": [
+      "F03",
+      "F06"
+    ],
+    "F16": [
+      "F03",
+      "F08"
+    ],
+    "F17": [
+      "F13",
+      "F15",
+      "F16"
+    ],
+    "F18": [
+      "F17"
+    ],
+    "F19": [
+      "F18"
+    ],
+    "F20": [
+      "F18"
+    ],
+    "F21": [
+      "F18"
+    ],
+    "F22": [
+      "F19",
+      "F20",
+      "F21"
+    ],
+    "F23": [
+      "F18"
+    ],
+    "F24": [
+      "F20",
+      "F22",
+      "F23"
+    ],
+    "F25": [
+      "F11",
+      "F19",
+      "F21",
+      "F22"
+    ],
+    "F26": [
+      "F22",
+      "F25"
+    ],
+    "X01": [
+      "F02",
+      "F08",
+      "F18"
+    ],
+    "X02": [
+      "F05",
+      "F17"
+    ],
+    "X03": [
+      "F11",
+      "F25",
+      "X02"
+    ],
+    "X04": [
+      "F18"
+    ],
+    "X05": [
+      "F23",
+      "F24"
+    ],
+    "A01": [
+      "F22"
+    ],
+    "A02": [
+      "F20",
+      "F22",
+      "A01"
+    ],
+    "A03": [
+      "F25"
+    ],
+    "A04": [
+      "F26",
+      "A01",
+      "A02",
+      "A03"
+    ]
+  },
+  "problems": [],
+  "exitCode": 0,
+  "finalDocumentFingerprint": {
+    "algorithm": "sha256-of-json-sorted-path-content-hash-pairs",
+    "value": "5d86b738de0c64c9134512462a498551b87482f633961fbdfc7e5c8a53290ff1",
+    "files": 40
+  },
+  "gitDiffWhitespaceCheck": {
+    "exitCode": 0,
+    "existingLineEndingWarnings": 7
+  },
+  "sourcePointers": {
+    "head": "6a1b71d072a019de98a4ddf65b77fe92e321a17f",
+    "branch": "codex/loopforge-issue-57",
+    "indexTree": "db93d899f35c34aa959458a8c187fdf1a8fcf768"
+  },
+  "finalDocumentRecheck": {
+    "exitCode": 0,
+    "problems": []
+  }
+}

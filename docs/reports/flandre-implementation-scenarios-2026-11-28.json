@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 2,
+  "format": "compact-offline-scenarios/v1",
+  "acceptanceVersion": 1,
+  "mode": "offline",
+  "startedAt": "2026-11-27T16:35:12.773Z",
+  "finishedAt": "2026-11-27T16:35:16.789Z",
+  "node": "v24.14.1",
+  "selection": {
+    "suites": [
+      "B",
+      "C",
+      "E"
+    ],
+    "explicitSuites": true,
+    "scenarios": [
+      "D-01",
+      "D-03",
+      "D-04",
+      "D-05"
+    ],
+    "rule": "explicit"
+  },
+  "totals": {
+    "selected": 32,
+    "passed": 32,
+    "failed": 0,
+    "notCovered": 0,
+    "steps": 380,
+    "failedSteps": 0
+  },
+  "bySuite": {
+    "B": {
+      "selected": 18,
+      "passed": 18,
+      "failed": 0,
+      "notCovered": 0,
+      "steps": 150,
+      "failedSteps": 0
+    },
+    "C": {
+      "selected": 6,
+      "passed": 6,
+      "failed": 0,
+      "notCovered": 0,
+      "steps": 87,
+      "failedSteps": 0
+    },
+    "D": {
+      "selected": 4,
+      "passed": 4,
+      "failed": 0,
+      "notCovered": 0,
+      "steps": 68,
+      "failedSteps": 0
+    },
+    "E": {
+      "selected": 4,
+      "passed": 4,
+      "failed": 0,
+      "notCovered": 0,
+      "steps": 75,
+      "failedSteps": 0
+    }
+  },
+  "exitCode": 0,
+  "originalReportSha256": "99abfbd49452533df9cde54b6a3ee26a7fa21d6eabdbe55a23966e4ed00adff6",
+  "scenarios": [
+    {
+      "id": "D-01",
+      "suite": "D",
+      "status": "passed",
+      "steps": 17
+    },
+    {
+      "id": "D-03",
+      "suite": "D",
+      "status": "passed",
+      "steps": 10
+    },
+    {
+      "id": "D-04",
+      "suite": "D",
+      "status": "passed",
+      "steps": 19
+    },
+    {
+      "id": "D-05",
+      "suite": "D",
+      "status": "passed",
+      "steps": 22
+    },
+    {
+      "id": "B-01",
+      "suite": "B",
+      "status": "passed",
+      "steps": 7
+    },
+    {
+      "id": "B-02",
+      "suite": "B",
+      "status": "passed",
+      "steps": 6
+    },
+    {
+      "id": "B-03",
+      "suite": "B",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "id": "B-04",
+      "suite": "B",
+      "status": "passed",
+      "steps": 6
+    },
+    {
+      "id": "B-05",
+      "suite": "B",
+      "status": "passed",
+      "steps": 6
+    },
+    {
+      "id": "B-06",
+      "suite": "B",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "id": "B-07",
+      "suite": "B",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "id": "B-08",
+      "suite": "B",
+      "status": "passed",
+      "steps": 6
+    },
+    {
+      "id": "B-09",
+      "suite": "B",
+      "status": "passed",
+      "steps": 14
+    },
+    {
+      "id": "B-10",
+      "suite": "B",
+      "status": "passed",
+      "steps": 6
+    },
+    {
+      "id": "B-11",
+      "suite": "B",
+      "status": "passed",
+      "steps": 11
+    },
+    {
+      "id": "B-12",
+      "suite": "B",
+      "status": "passed",
+      "steps": 7
+    },
+    {
+      "id": "B-13",
+      "suite": "B",
+      "status": "passed",
+      "steps": 10
+    },
+    {
+      "id": "B-14",
+      "suite": "B",
+      "status": "passed",
+      "steps": 15
+    },
+    {
+      "id": "B-15",
+      "suite": "B",
+      "status": "passed",
+      "steps": 10
+    },
+    {
+      "id": "B-16",
+      "suite": "B",
+      "status": "passed",
+      "steps": 8
+    },
+    {
+      "id": "B-17",
+      "suite": "B",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "id": "B-18",
+      "suite": "B",
+      "status": "passed",
+      "steps": 10
+    },
+    {
+      "id": "C-03",
+      "suite": "C",
+      "status": "passed",
+      "steps": 24
+    },
+    {
+      "id": "C-04",
+      "suite": "C",
+      "status": "passed",
+      "steps": 26
+    },
+    {
+      "id": "C-06",
+      "suite": "C",
+      "status": "passed",
+      "steps": 11
+    },
+    {
+      "id": "C-07",
+      "suite": "C",
+      "status": "passed",
+      "steps": 11
+    },
+    {
+      "id": "C-08",
+      "suite": "C",
+      "status": "passed",
+      "steps": 8
+    },
+    {
+      "id": "C-09",
+      "suite": "C",
+      "status": "passed",
+      "steps": 7
+    },
+    {
+      "id": "E-01",
+      "suite": "E",
+      "status": "passed",
+      "steps": 25
+    },
+    {
+      "id": "E-02",
+      "suite": "E",
+      "status": "passed",
+      "steps": 25
+    },
+    {
+      "id": "E-03",
+      "suite": "E",
+      "status": "passed",
+      "steps": 12
+    },
+    {
+      "id": "E-04",
+      "suite": "E",
+      "status": "passed",
+      "steps": 13
+    }
+  ],
+  "notCovered": [],
+  "realQqManualChecklist": {
+    "path": "scripts/acceptance/real-qq-checklist.md",
+    "generator": "scripts/acceptance/real-qq-checklist.mjs",
+    "items": 10,
+    "executed": false,
+    "note": "requires U5 authorization and a real QQ/OneBot environment; offline stubs are not platform acceptance"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "task-pack-document-consistency-followup",
+  "date": "2026-11-28",
+  "scope": "documentation-only; no implementation run or automatic semantic gate installed",
+  "markdownFiles": 41,
+  "taskCards": 35,
+  "packLocalLinksChecked": 51,
+  "dependencyGraphAcyclic": true,
+  "integrationRuleReferencedBy": [
+    "README.md",
+    "dispatch.md",
+    "contracts.md",
+    "review.md"
+  ],
+  "docsStructure": {
+    "files": 5,
+    "references": 39,
+    "problems": 0
+  },
+  "gitDiffCheckExitCode": 0,
+  "documentFingerprint": "8ab53e9eec80f6525827ed095c8d1bf2361c1aeb44ea5e76aa925d3c21818dc1",
+  "fingerprintAlgorithm": "sha256-of-json-sorted-path-content-hash-pairs",
+  "problems": [],
+  "exitCode": 0
+}

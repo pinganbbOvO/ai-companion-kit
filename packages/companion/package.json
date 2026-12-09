@@ -11,6 +11,9 @@
     "./brain": "./src/brain.js",
     "./humanize": "./src/humanize.js",
     "./wake": "./src/wake.js",
+    "./conversation-window": "./src/conversation-window.js",
+    "./agent-loop": "./src/agent-loop.js",
+    "./actions": "./src/actions.js",
     "./onebot": "./src/transport-onebot.js",
     "./diary": "./src/diary.js",
     "./diary-author": "./src/diary-author.js"

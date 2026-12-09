@@ -1,0 +1,502 @@
+{
+  "started_at": "2026-11-29T19:00:21+0800",
+  "finished_at": "2026-11-29T19:03:08+0800",
+  "outcome": "incremental",
+  "options": {
+    "rung": "3",
+    "tau_ren": 0.95,
+    "max_diff_tokens": 8000,
+    "tau_nb": 0.5,
+    "tau_grow": 0.33,
+    "k_hop": 1,
+    "use_ownership_closure": true,
+    "tau_full": 0.95,
+    "tau_tree": 0.3,
+    "use_routing_agent": true,
+    "use_growth_recluster": true,
+    "use_up": true,
+    "agent_may_patch_leaf": true,
+    "agent_patches_related": true,
+    "use_stale_scan": true,
+    "extra": {}
+  },
+  "revision": {
+    "old_commit": "a65b932044806f22d775df2bba8480733a6d62b9",
+    "new_commit": "3d0a83c643c260b390c9081480bcd57cf7aba540",
+    "repo_path": "/tmp/codewiki-05ervht9/checkout/f13-integration-candidate"
+  },
+  "diff": {
+    "counts": {
+      "added": 9,
+      "deleted": 0,
+      "interface": 0,
+      "body": 2,
+      "edge": 0,
+      "renamed": 0
+    },
+    "added": [
+      "packages/companion/src/agent-loop.js::AgentLoop.cancelMaintenance",
+      "packages/companion/src/agent-loop.js::AgentLoop.wakeForInteraction",
+      "packages/companion/src/autonomy/sleep-controller.js::cancel",
+      "packages/companion/src/autonomy/sleep-controller.js::cancelMaintenance",
+      "packages/companion/src/autonomy/sleep-controller.js::createSleepController",
+      "packages/companion/src/autonomy/sleep-controller.js::current",
+      "packages/companion/src/autonomy/sleep-controller.js::rejected",
+      "packages/companion/src/autonomy/sleep-controller.js::run",
+      "packages/companion/src/autonomy/sleep-controller.js::validProposal"
+    ],
+    "deleted": [],
+    "interface": [],
+    "body": [
+      "packages/companion/src/agent-loop.js::AgentLoop",
+      "packages/companion/src/agent-loop.js::AgentLoop.sleep"
+    ],
+    "edge": [],
+    "renamed": {}
+  },
+  "repair": {
+    "renamed": {},
+    "removed": [],
+    "routing": [
+      {
+        "component_id": "packages/companion/src/autonomy/sleep-controller.js::createSleepController",
+        "rule": "3:neighbor_majority",
+        "leaf_path": [
+          "conversation_processing_and_delivery",
+          "conversation_turns_and_scheduling",
+          "conversation_turns_and_scheduling_loop_and_maintenance"
+        ],
+        "new_leaf": false,
+        "detail": "4/5 neighbours (0.80)"
+      },
+      {
+        "component_id": "packages/companion/src/agent-loop.js::AgentLoop.cancelMaintenance",
+        "rule": "untracked",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "not a selected leaf node"
+      },
+      {
+        "component_id": "packages/companion/src/agent-loop.js::AgentLoop.wakeForInteraction",
+        "rule": "untracked",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "not a selected leaf node"
+      },
+      {
+        "component_id": "packages/companion/src/autonomy/sleep-controller.js::cancel",
+        "rule": "untracked",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "not a selected leaf node"
+      },
+      {
+        "component_id": "packages/companion/src/autonomy/sleep-controller.js::current",
+        "rule": "untracked",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "not a selected leaf node"
+      },
+      {
+        "component_id": "packages/companion/src/autonomy/sleep-controller.js::rejected",
+        "rule": "untracked",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "not a selected leaf node"
+      },
+      {
+        "component_id": "packages/companion/src/autonomy/sleep-controller.js::run",
+        "rule": "untracked",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "not a selected leaf node"
+      },
+      {
+        "component_id": "packages/companion/src/autonomy/sleep-controller.js::validProposal",
+        "rule": "untracked",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "not a selected leaf node"
+      },
+      {
+        "component_id": "packages/companion/src/autonomy/sleep-controller.js::cancelMaintenance",
+        "rule": "4:routing_agent",
+        "leaf_path": null,
+        "new_leaf": false,
+        "detail": "Trivial forwarding helper that only delegates to loop.cancelMaintenance(); it does not warrant separate wiki coverage."
+      }
+    ],
+    "orphans": [
+      "packages/companion/src/autonomy/sleep-controller.js::cancelMaintenance"
+    ],
+    "deleted_nodes": [],
+    "created_leaves": [],
+    "growth": {
+      "conversation_processing_and_delivery/conversation_turns_and_scheduling/conversation_turns_and_scheduling_loop_and_maintenance": 0.25
+    },
+    "growth_flagged": []
+  },
+  "reclustered": [],
+  "reports": {
+    "conversation_processing_and_delivery/conversation_turns_and_scheduling/conversation_turns_and_scheduling_loop_and_maintenance": {
+      "leaf_path": [
+        "conversation_processing_and_delivery",
+        "conversation_turns_and_scheduling",
+        "conversation_turns_and_scheduling_loop_and_maintenance"
+      ],
+      "mode": "edit",
+      "own": [
+        "packages/companion/src/agent-loop.js::AgentLoop.cancelMaintenance",
+        "packages/companion/src/agent-loop.js::AgentLoop.wakeForInteraction",
+        "packages/companion/src/autonomy/sleep-controller.js::createSleepController",
+        "packages/companion/src/agent-loop.js::AgentLoop",
+        "packages/companion/src/agent-loop.js::AgentLoop.sleep"
+      ],
+      "adopted": {},
+      "up": [],
+      "context": [
+        "packages/companion/src/autonomy/sleep-controller.js::rejected",
+        "packages/companion/src/autonomy/sleep-controller.js::run"
+      ],
+      "refch": [],
+      "entered": [
+        "packages/companion/src/autonomy/sleep-controller.js::createSleepController"
+      ],
+      "left": [],
+      "children_added": [],
+      "children_removed": [],
+      "reclustered": false,
+      "page": "conversation_turns_and_scheduling_loop_and_maintenance"
+    }
+  },
+  "ownership": [],
+  "active": [
+    {
+      "leaf": "conversation_processing_and_delivery/conversation_turns_and_scheduling/conversation_turns_and_scheduling_loop_and_maintenance",
+      "page": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "mode": "edit",
+      "order": 0
+    }
+  ],
+  "write_sets": {
+    "conversation_turns_and_scheduling_loop_and_maintenance": [
+      "companion_package_and_entry_points",
+      "conversation_processing_and_delivery",
+      "conversation_turns_and_scheduling",
+      "conversation_turns_and_scheduling_input_batching",
+      "conversation_turns_and_scheduling_loop_and_maintenance",
+      "overview"
+    ]
+  },
+  "fallback": {
+    "r_leaf": 0.02857142857142857,
+    "r_tree": 0.0,
+    "n_active": 1,
+    "n_leaves": 35,
+    "n_structural": 0,
+    "tau_full": 0.95,
+    "tau_tree": 0.3,
+    "fired": false
+  },
+  "verdicts": [
+    {
+      "page": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "verdict": "patch",
+      "reason": "补充睡眠控制器、互动唤醒和维护取消契约，修正深睡全通道延迟、容量检查及完成作业复用说明。",
+      "by_leaf": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "changed_on_disk": true
+    },
+    {
+      "page": "conversation_turns_and_scheduling",
+      "verdict": "patch",
+      "reason": "在组件职责中补充 createSleepController 的休息决策、版本复查、唤醒分流与协作取消职责。",
+      "by_leaf": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "changed_on_disk": true
+    },
+    {
+      "page": "conversation_processing_and_delivery",
+      "verdict": "patch",
+      "reason": "更新轮次与调度摘要，列出睡眠控制器及其变更联查边界。",
+      "by_leaf": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "changed_on_disk": true
+    },
+    {
+      "page": "overview",
+      "verdict": "patch",
+      "reason": "在会话处理模块摘要中补充休息决策、互动唤醒与维护取消入口。",
+      "by_leaf": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "changed_on_disk": true
+    },
+    {
+      "page": "companion_package_and_entry_points",
+      "verdict": "no-op",
+      "reason": "现有内容未描述本次变化的维护回调或睡眠接口契约，包入口与 CLI 接线说明无需修改。",
+      "by_leaf": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "changed_on_disk": false
+    },
+    {
+      "page": "conversation_turns_and_scheduling_input_batching",
+      "verdict": "patch",
+      "reason": "修正 AgentLoop.sleep 的全通道转移、深睡入队容量与持久化失败回滚说明。",
+      "by_leaf": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "changed_on_disk": true
+    }
+  ],
+  "pages_written": [
+    "conversation_turns_and_scheduling_loop_and_maintenance",
+    "conversation_turns_and_scheduling",
+    "conversation_processing_and_delivery",
+    "overview",
+    "conversation_turns_and_scheduling_input_batching"
+  ],
+  "pages_removed": [],
+  "write_set_violations": [],
+  "stale_scan": {
+    "scanned": 46,
+    "pages_with_hits": {},
+    "fixed": []
+  },
+  "calls": [
+    {
+      "kind": "routing",
+      "target": "1 orphans",
+      "seconds": 3.836460828781128,
+      "usage": {
+        "input_tokens": 5793,
+        "output_tokens": 60,
+        "cache_read_tokens": 5632,
+        "cache_write_tokens": 0,
+        "total_tokens": 5853,
+        "requests": 1
+      },
+      "error": null
+    },
+    {
+      "kind": "leaf_agent",
+      "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+      "seconds": 162.59847450256348,
+      "usage": {
+        "input_tokens": 355370,
+        "output_tokens": 2721,
+        "cache_read_tokens": 258688,
+        "cache_write_tokens": 0,
+        "total_tokens": 358091,
+        "requests": 8
+      },
+      "error": null
+    },
+    {
+      "kind": "missing_pages",
+      "target": "-",
+      "seconds": 0.013442039489746094,
+      "usage": null,
+      "error": null
+    }
+  ],
+  "detector_notes": [
+    "reference index rebuilt from pages (none saved by previous build)",
+    "[conversation_turns_and_scheduling_loop_and_maintenance] agent notes: 未执行代码测试。未修改 Mermaid 图；叶页、概览页和输入批处理页的语法校验通过，另两处祖先页的校验服务返回 HTTP 503，未能完成校验。"
+  ],
+  "errors": [],
+  "wall_seconds": 166.58,
+  "usage_report": {
+    "schema_version": 2,
+    "scope": "this run only (modules resumed from disk cost nothing)",
+    "currency": "USD",
+    "cost_status": "unknown",
+    "incomplete": false,
+    "unknown_usage_calls": 0,
+    "n_calls": 9,
+    "totals": {
+      "input_tokens": 361163,
+      "output_tokens": 2781,
+      "cache_read_tokens": 264320,
+      "cache_write_tokens": 0,
+      "requests": 9,
+      "total_tokens": 363944
+    },
+    "by_phase": {
+      "update": {
+        "calls": 9,
+        "input_tokens": 361163,
+        "output_tokens": 2781,
+        "cache_read_tokens": 264320,
+        "cache_write_tokens": 0,
+        "requests": 9,
+        "total_tokens": 363944,
+        "unpriced_calls": 9
+      }
+    },
+    "by_model": {
+      "gpt-6.2-sol": {
+        "calls": 9,
+        "input_tokens": 361163,
+        "output_tokens": 2781,
+        "cache_read_tokens": 264320,
+        "cache_write_tokens": 0,
+        "requests": 9,
+        "total_tokens": 363944,
+        "unpriced_calls": 9
+      }
+    },
+    "unpriced_models": [
+      "gpt-6.2-sol"
+    ],
+    "calls": [
+      {
+        "phase": "update",
+        "kind": "complete",
+        "target": "",
+        "model": "gpt-6.2-sol",
+        "seconds": 3.84,
+        "input_tokens": 5793,
+        "output_tokens": 60,
+        "cache_read_tokens": 5632,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 5853,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 4.59,
+        "input_tokens": 27267,
+        "output_tokens": 50,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 27317,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 6.7,
+        "input_tokens": 31942,
+        "output_tokens": 191,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 32133,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 8.57,
+        "input_tokens": 45049,
+        "output_tokens": 264,
+        "cache_read_tokens": 31744,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 45313,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 8.51,
+        "input_tokens": 46392,
+        "output_tokens": 227,
+        "cache_read_tokens": 31744,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 46619,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 19.37,
+        "input_tokens": 47704,
+        "output_tokens": 739,
+        "cache_read_tokens": 46208,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 48443,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 14.45,
+        "input_tokens": 50099,
+        "output_tokens": 552,
+        "cache_read_tokens": 46208,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 50651,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 10.37,
+        "input_tokens": 53041,
+        "output_tokens": 256,
+        "cache_read_tokens": 49920,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 53297,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      },
+      {
+        "phase": "update",
+        "kind": "update_agent",
+        "target": "conversation_turns_and_scheduling_loop_and_maintenance",
+        "model": "gpt-6.2-sol",
+        "seconds": 15.19,
+        "input_tokens": 53876,
+        "output_tokens": 442,
+        "cache_read_tokens": 52864,
+        "cache_write_tokens": 0,
+        "requests": 1,
+        "total_tokens": 54318,
+        "usage_reported": true,
+        "provider": "openai-compatible",
+        "requested_model": "gpt-6.2-sol",
+        "cost_source": "unknown"
+      }
+    ]
+  },
+  "run_id": "4ad08b2f-cb0d-4d17-8914-69651c51f726"
+}

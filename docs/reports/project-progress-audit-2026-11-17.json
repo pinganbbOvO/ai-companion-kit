@@ -1,0 +1,1336 @@
+{
+  "audit": {
+    "date": "2026-11-17",
+    "timezone": "Asia/Shanghai",
+    "workspace": "D:\\2024_code\\Apython_code\\ai-companion-kit",
+    "branch": "codex/flandre-mvp-checkpoint",
+    "baseline": "77cc499",
+    "mode": "read-only",
+    "excluded": [
+      "群聊社交/群内主动发言/群聊多用户接话（永久排除，不计缺口）",
+      "DSH 桌面端/终端/代码编辑/subagent/工作流（不属于 QQ 文字入口）",
+      "packages/own-life、packages/phone-mcp、packages/qzone、packages/qzone-mcp（独立工具，不计主线分母）"
+    ],
+    "limits": [
+      "当前 8787/8788/8799 无监听，无法读取 /api/companion/status",
+      "未做真实 QQ/OneBot 人工验收",
+      "未调用真实模型",
+      "未读取用户记忆/日志正文",
+      "未读取密钥/账号/ownerIds/命令行凭据"
+    ],
+    "scopeNote": "B-E 44 项是初版已定义能力清单，不是穷尽目标；D 只列语音 3 项，图片/文件尚未细化量化；阶段 A 单列未闭环，不计分。"
+  },
+  "scoring": {
+    "weightPerItem": 1,
+    "impl": "0=未做, 0.5=部分, 1=生产路径完成",
+    "auto": "0=未覆盖, 0.5=部分或仅历史, 1=本次通过",
+    "accept": "0=本次未开展/未覆盖真实 QQ 或真实平台功能验收；不代表真实交付或可用度为 0；1=本次真实 QQ/平台完整通过",
+    "acceptanceOnly": "I/V=null，不计入 I/V 分母；R 只计入本次真实验收覆盖分母；产品决策项单列，不计入。",
+    "denominators": {
+      "stageB": {
+        "capability": 29,
+        "acceptance": 31
+      },
+      "bToE": {
+        "capability": 44,
+        "acceptance": 49
+      }
+    }
+  },
+  "stageB": {
+    "capabilityDenominator": 29,
+    "acceptanceDenominator": 31,
+    "items": [
+      {
+        "id": "B01",
+        "dimension": "文字会话",
+        "title": "私聊白名单/群聊永久排除入口闸门",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "qq.js:945-951,964-1015,1039-1070,1100-1145,1990-1994,2054-2060; qq-scope-guard.test.mjs"
+      },
+      {
+        "id": "B02",
+        "dimension": "文字会话",
+        "title": "连续消息批次冻结/逐条身份/顺序",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "conversation-window.js:65,101,144-169; inbox.js:150-177; inbox-window/coalesce/qq-workflow"
+      },
+      {
+        "id": "B03",
+        "dimension": "文字会话",
+        "title": "同会话串行/收拢，不并发改写历史",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "inbox.js:107-177; agent-loop.js:294-306; agent-loop-inbox/inbox"
+      },
+      {
+        "id": "B04",
+        "dimension": "文字会话",
+        "title": "重复投递幂等/事件去重",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "inbox.js:268-279,311-319; conversation-window.js:161-169"
+      },
+      {
+        "id": "B05",
+        "dimension": "文字会话",
+        "title": "失败批次保留/显式重放",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "inbox.js:198-237; agent-loop.js:615-620; qq-workflow:780-865"
+      },
+      {
+        "id": "B06",
+        "dimension": "文字会话",
+        "title": "沉默语义：不补台词/不写成说过",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "qq.js:2527-2604; qq-workflow:570-591"
+      },
+      {
+        "id": "B07",
+        "dimension": "文字会话",
+        "title": "分段发送回执/部分失败停止",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "humanize.js:70-139,238-274; qq.js:2606-2660; transport-onebot"
+      },
+      {
+        "id": "B08",
+        "dimension": "文字会话",
+        "title": "journal 事实分层/轮转",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "qq.js:705-739,2144-2156,2552-2580,2635-2652; qq-workflow:935-1004"
+      },
+      {
+        "id": "B09",
+        "dimension": "文字会话",
+        "title": "模型失败可观察/提示冷却/不伪造成功",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "qq.js:82-185,2339-2390; brain.js:230-260; qq-model-failure"
+      },
+      {
+        "id": "B10",
+        "dimension": "人格",
+        "title": "人格内核四段稳定注入/文档隔离/上限",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "role.js:55-63,123-145,179-184,218-244; qq.js:1919-1921; server.js:744-746"
+      },
+      {
+        "id": "B11",
+        "dimension": "人格",
+        "title": "人格补充 opt-in/fail-closed/与内核独立",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "qq.js:271-292,1919-1921; server.js:159-178; persona-web-wiring"
+      },
+      {
+        "id": "B12",
+        "dimension": "人格",
+        "title": "角色卡 lint/prompt 槽位/字符上限",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "role.js:218-257; brain.js:513-552; role-dialogue/persona-core/check.mjs"
+      },
+      {
+        "id": "B13",
+        "dimension": "人格",
+        "title": "自然度/反模式 A/B 评测资产",
+        "impl": 1,
+        "auto": 0.5,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "历史通过",
+        "realStatus": "仅历史",
+        "evidence": "scripts/eval-flandre-persona-ab.mjs; docs/reports/flandre-persona-ab-2026-10-30.md"
+      },
+      {
+        "id": "B14",
+        "dimension": "记忆",
+        "title": "四类账本/上限/去重/只写已发生",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "memory.js:573-676; actions.js:17-19; qq.js:2420-2438,2664-2691"
+      },
+      {
+        "id": "B15",
+        "dimension": "记忆",
+        "title": "按人/会话隔离/多发送者不写个人记忆",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "无证据",
+        "evidence": "memory.js:1106-1248; brain.js:75-100; qq.js:2169; memory-adapter/memory-v2"
+      },
+      {
+        "id": "B16",
+        "dimension": "记忆",
+        "title": "纠正/忘记/替换/tombstone/不复活",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "memory.js:678-1008; memory/store.js:243-273,343-405; memory-actions/memory-v2"
+      },
+      {
+        "id": "B17",
+        "dimension": "记忆",
+        "title": "v1→v2 迁移/备份/隔离/幂等",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "memory/migrate.js:1466,1729; memory-migrate; data/memory 文件存在（未读正文）"
+      },
+      {
+        "id": "B18",
+        "dimension": "记忆",
+        "title": "检索适配器 tail-window/lexical/隐私降级",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "tail-window-adapter.js:334; lexical-adapter.js:584; brain.js:427-496; retrieval-wiring"
+      },
+      {
+        "id": "B19",
+        "dimension": "记忆",
+        "title": "记忆 prompt 槽位/标签/预算/丢弃顺序",
+        "impl": 0.5,
+        "auto": 0.5,
+        "accept": 0,
+        "implStatus": "部分",
+        "autoStatus": "本次通过（部分）",
+        "realStatus": "无证据",
+        "evidence": "role.js:218-244; brain.js:513-552; 未覆盖 M-5 的 P-3 丢弃顺序与 memory-budget 事件"
+      },
+      {
+        "id": "B20",
+        "dimension": "提醒",
+        "title": "任务状态机/taskId/history/幂等键",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "agent-loop.js:30-45,106-190,321-370; qq.js:2308-2335; lifecycle"
+      },
+      {
+        "id": "B21",
+        "dimension": "提醒",
+        "title": "先落盘 processing/delivery_pending/不猜成功",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "agent-loop.js:810-818,835-856,879-890; lifecycle"
+      },
+      {
+        "id": "B22",
+        "dimension": "提醒",
+        "title": "离线到期恢复分类/保留原定时间",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "agent-loop.js:472-576,733-747; lifecycle; qq-workflow:299-390"
+      },
+      {
+        "id": "B23",
+        "dimension": "提醒",
+        "title": "重启去重/超限 pending/诊断",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "agent-loop.js:464-470,556-567,858-876; lifecycle"
+      },
+      {
+        "id": "B24",
+        "dimension": "提醒",
+        "title": "unknown 不自动重发/显式对账",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "qq.js:1478-1870; humanize.js:70-96; task-outcome-wiring:610-1021"
+      },
+      {
+        "id": "B25",
+        "dimension": "提醒",
+        "title": "明确失败有限重试/退避/上限",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "qq.js:1623-1870; task-outcome-wiring:649-794"
+      },
+      {
+        "id": "B26",
+        "dimension": "提醒",
+        "title": "取消墓碑/终态幂等/重启不复活",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "agent-loop.js:373-402,835-856; qq.js:1058-1087; lifecycle/qq-task-admin"
+      },
+      {
+        "id": "B27",
+        "dimension": "提醒",
+        "title": "提醒创建/查询/取消工具/作用域/字段投影",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "task-admin-tools.js:26-455; qq.js:2224-2253; task-admin-tools/qq-task-admin"
+      },
+      {
+        "id": "B28",
+        "dimension": "可观测",
+        "title": "OneBot 连接 onStatus/journal 投影",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0,
+        "implStatus": "完成",
+        "autoStatus": "本次通过",
+        "realStatus": "仅历史",
+        "evidence": "transport-onebot.js:288-335; qq.js:747-863; qq-workflow:1357-1549"
+      },
+      {
+        "id": "B29",
+        "dimension": "可观测",
+        "title": "统一场景评测矩阵",
+        "impl": 0.5,
+        "auto": 0.5,
+        "accept": 0,
+        "implStatus": "部分",
+        "autoStatus": "本次通过（部分）",
+        "realStatus": "无证据",
+        "evidence": "docs/flandre-project-plan.md:578-604 有场景清单；测试分散，无统一评测器"
+      },
+      {
+        "id": "B30",
+        "dimension": "验收场景",
+        "title": "真实 QQ 文字闭环人工验收",
+        "impl": null,
+        "auto": null,
+        "accept": 0,
+        "implStatus": "不适用",
+        "autoStatus": "不适用",
+        "realStatus": "无证据",
+        "evidence": "历史 10/30 报告明确人工验收待办"
+      },
+      {
+        "id": "B31",
+        "dimension": "验收场景",
+        "title": "真实故障注入（断线/超时/落盘失败/部分发送/重启）",
+        "impl": null,
+        "auto": null,
+        "accept": 0,
+        "implStatus": "不适用",
+        "autoStatus": "不适用",
+        "realStatus": "无证据",
+        "evidence": "历史报告明确故障注入未做"
+      }
+    ],
+    "dimensions": {
+      "文字会话": {
+        "items": 9,
+        "impl": 9,
+        "auto": 9,
+        "accept": 0,
+        "acceptDenom": 9
+      },
+      "人格": {
+        "items": 4,
+        "impl": 4,
+        "auto": 3.5,
+        "accept": 0,
+        "acceptDenom": 4
+      },
+      "记忆": {
+        "items": 6,
+        "impl": 5.5,
+        "auto": 5.5,
+        "accept": 0,
+        "acceptDenom": 6
+      },
+      "提醒": {
+        "items": 8,
+        "impl": 8,
+        "auto": 8,
+        "accept": 0,
+        "acceptDenom": 8
+      },
+      "可观测": {
+        "items": 2,
+        "impl": 1.5,
+        "auto": 1.5,
+        "accept": 0,
+        "acceptDenom": 2
+      },
+      "验收场景": {
+        "items": 2,
+        "impl": null,
+        "auto": null,
+        "accept": 0,
+        "acceptDenom": 2,
+        "note": "B30/B31 两个验收场景"
+      }
+    },
+    "totals": {
+      "impl": 28,
+      "auto": 27.5,
+      "accept": 0,
+      "implPct": 96.55,
+      "autoPct": 94.83,
+      "acceptCoveragePct": 0,
+      "acceptCoverage": "0/31"
+    },
+    "scopeNote": "阶段 B 能力项 29 + 验收场景 B30/B31 两个；B32 产品决策单列，不计入真实验收分母。",
+    "acceptanceNote": "0/31 只表示本次未开展/未覆盖真实 QQ 功能验收，不代表真实交付或产品可用度为 0。",
+    "decisions": [
+      {
+        "id": "B32",
+        "stage": "B",
+        "title": "阶段 B 产品决策（补发/过期/重放/unknown 窗口）",
+        "status": "未记录",
+        "note": "离线补发策略、提醒过期时限、unknown 查询窗口、是否允许手动重放、是否下次私聊提示；单列，不计分、不计入真实验收分母。"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "command": "node scripts/check.mjs",
+      "pass": 139,
+      "fail": 0,
+      "warn": 11,
+      "warnAfterAudit": 12,
+      "skip": 0,
+      "exit": 0,
+      "note": "新增本报告后多出 1 条启发式命中（命中本报告自身，未发现敏感值）"
+    },
+    {
+      "command": "node --test <36 explicit files>",
+      "tests": 489,
+      "pass": 489,
+      "fail": 0,
+      "skip": 0,
+      "todo": 0,
+      "exit": 0
+    },
+    {
+      "command": "node --test packages/companion/test/*.test.mjs",
+      "tests": 252,
+      "pass": 252,
+      "fail": 0,
+      "skip": 0,
+      "exit": 0
+    },
+    {
+      "command": "node --test examples/flandre/test/*.test.mjs",
+      "tests": 222,
+      "pass": 222,
+      "fail": 0,
+      "skip": 0,
+      "exit": 0
+    },
+    {
+      "command": "node --test packages/own-life/test/own-life.test.mjs",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "exit": 0
+    },
+    {
+      "command": "node --test scripts/flandre-test-dashboard.test.mjs",
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "exit": 0
+    },
+    {
+      "command": "node --check examples/flandre/qq.js",
+      "exit": 0
+    },
+    {
+      "command": "node --check examples/flandre/server.js",
+      "exit": 0
+    },
+    {
+      "command": "node --check examples/flandre/task-admin-tools.js",
+      "exit": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0,
+      "note": "仅 LF/CRLF 提示，无空白错误"
+    }
+  ],
+  "invalidInvocation": {
+    "command": "node --test packages/companion/test examples/flandre/test packages/own-life/test scripts/flandre-test-dashboard.test.mjs",
+    "exit": 1,
+    "reason": "Node 24 把目录当模块解析，MODULE_NOT_FOUND；改用显式文件列表后 489/489 通过"
+  },
+  "gates": [
+    {
+      "id": "A",
+      "status": "fail",
+      "reason": "阶段 A 决策单列未闭环，不计分；负责人/暂缓理由缺失"
+    },
+    {
+      "id": "B-S1",
+      "status": "offline-pass",
+      "reason": "批次/重放/沉默/回执/journal 离线通过；真实未验"
+    },
+    {
+      "id": "B-S2",
+      "status": "partial",
+      "reason": "设计文档存在；产品决策未闭环"
+    },
+    {
+      "id": "B-reliability",
+      "status": "offline-pass",
+      "reason": "unknown/重试/taskId/墓碑/重启离线通过；真实故障注入未做"
+    },
+    {
+      "id": "B-exit",
+      "status": "fail",
+      "reason": "本次真实验收覆盖 0/31（未开展）；真实 QQ 人工验收与故障注入未开展"
+    },
+    {
+      "id": "C",
+      "status": "fail",
+      "reason": "C05/C06/C08/C09/C10 缺口；presence 未接 QQ、不持久化"
+    },
+    {
+      "id": "D",
+      "status": "fail",
+      "reason": "D01-D04 全 0"
+    },
+    {
+      "id": "E",
+      "status": "fail",
+      "reason": "E01-E04 全 0"
+    }
+  ],
+  "git": {
+    "baseline": "77cc499",
+    "modifiedFiles": 16,
+    "addedLines": 6622,
+    "deletedLines": 273,
+    "untrackedFiles": 52,
+    "untrackedFilesAfterAudit": 54,
+    "untrackedLines": 20305,
+    "note": "不计入百分比分母；审计新增 2 个报告文件"
+  },
+  "historical": [
+    {
+      "file": "docs/reports/flandre-release-acceptance-2026-10-30.md",
+      "claims": "8788 页面/API 200、v2/lexical/persona 四段、QQ loopback 连接、presence 端点 200；测试 230/143、check 131",
+      "limits": "非本次；sensorConnected=false；无真实消息"
+    },
+    {
+      "file": "docs/reports/flandre-reminder-admin-acceptance-2026-10-30.md",
+      "claims": "提醒管理源码/自动化/运行态刷新/连接稳定",
+      "limits": "明确真实 QQ 人工验收待办、故障注入未做"
+    },
+    {
+      "file": "docs/reports/flandre-persona-ab-2026-10-30.md",
+      "claims": "小样本 A/B：B 略好 2、A 略好 2、持平 2",
+      "limits": "报告自己说不把 A/B 当主观质量证明"
+    },
+    {
+      "file": "docs/reports/flandre-qq-model-incident-2026-10-30.md",
+      "claims": "10/31 网关故障恢复、合成输入真实模型 smoke、连接稳定",
+      "limits": "合成输入、无真实 QQ 消息、非当前服务"
+    },
+    {
+      "file": "docs/flandre-presence.md",
+      "claims": "合成 loopback、隐藏启动、单实例、状态接口验证",
+      "limits": "真实浏览器视觉/长时间稳定性/Ctrl+C 仍需集成方验收；开头‘未接运行时’已过时"
+    },
+    {
+      "file": "docs/flandre-memory-contract.md",
+      "claims": "10/30 数据形态脱敏统计、v2 存储/迁移/检索契约",
+      "limits": "历史统计；本次未读用户记忆正文"
+    }
+  ],
+  "stageA": {
+    "scored": false,
+    "status": "未闭环",
+    "note": "阶段 A 是决策门，不计分、不进入任何百分比分母；未决问题不编造百分比。",
+    "items": [
+      {
+        "id": "A1",
+        "decision": "私聊白名单与沉默语义",
+        "status": "已记录",
+        "evidence": "flandre-target-design.md:48-53；代码/测试已实现，真实入口未验"
+      },
+      {
+        "id": "A2",
+        "decision": "提醒、主动回访、自主生活三类优先级",
+        "status": "部分记录",
+        "evidence": "flandre-project-plan.md:295-324；未形成决策记录"
+      },
+      {
+        "id": "A3",
+        "decision": "记忆保存/删除原则、用户可见命令",
+        "status": "部分记录",
+        "evidence": "flandre-memory-contract.md:88-115,452-460；/忘记、/清空未定"
+      },
+      {
+        "id": "A4",
+        "decision": "离线补发默认策略",
+        "status": "未决",
+        "evidence": "flandre-target-design.md:100-102 仍标待决策"
+      },
+      {
+        "id": "A5",
+        "decision": "unknown 查询窗口、提醒过期时限、手动重放",
+        "status": "未决",
+        "evidence": "flandre-target-design.md:114,124 仍标待决策"
+      },
+      {
+        "id": "A6",
+        "decision": "语音是否进入近期范围",
+        "status": "未决/仅默认倾向",
+        "evidence": "flandre-project-plan.md:711 只是建议默认值"
+      },
+      {
+        "id": "A7",
+        "decision": "场景评测清单与事实来源表",
+        "status": "部分",
+        "evidence": "flandre-project-plan.md:578-604 有清单；无统一评测器/事实来源表"
+      },
+      {
+        "id": "A8",
+        "decision": "每个未决问题的负责人/暂缓理由",
+        "status": "未做",
+        "evidence": "flandre-project-plan.md:646-699 的 30 个问题没有责任人/截止时间"
+      }
+    ]
+  },
+  "historicalValidity": "历史证据不是过期即无效：10/31 合成输入真实模型调用、10/30 页面/API 状态、提醒运行态刷新、presence 端点 200 仍是有效历史证据；本次缺的是完整真实 QQ 功能验收记录，历史不能替代本次。",
+  "bToE": {
+    "capabilityDenominator": 44,
+    "acceptanceDenominator": 49,
+    "includes": "stageB.items（B01-B31）+ C01-C10 + D01-D04 + E01-E04",
+    "items": [
+      {
+        "id": "B01",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B02",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B03",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B04",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B05",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B06",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B07",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B08",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B09",
+        "stage": "B",
+        "dimension": "文字会话",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B10",
+        "stage": "B",
+        "dimension": "人格",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B11",
+        "stage": "B",
+        "dimension": "人格",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B12",
+        "stage": "B",
+        "dimension": "人格",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B13",
+        "stage": "B",
+        "dimension": "人格",
+        "impl": 1,
+        "auto": 0.5,
+        "accept": 0
+      },
+      {
+        "id": "B14",
+        "stage": "B",
+        "dimension": "记忆",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B15",
+        "stage": "B",
+        "dimension": "记忆",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B16",
+        "stage": "B",
+        "dimension": "记忆",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B17",
+        "stage": "B",
+        "dimension": "记忆",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B18",
+        "stage": "B",
+        "dimension": "记忆",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B19",
+        "stage": "B",
+        "dimension": "记忆",
+        "impl": 0.5,
+        "auto": 0.5,
+        "accept": 0
+      },
+      {
+        "id": "B20",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B21",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B22",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B23",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B24",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B25",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B26",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B27",
+        "stage": "B",
+        "dimension": "提醒",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B28",
+        "stage": "B",
+        "dimension": "可观测",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "B29",
+        "stage": "B",
+        "dimension": "可观测",
+        "impl": 0.5,
+        "auto": 0.5,
+        "accept": 0
+      },
+      {
+        "id": "B30",
+        "stage": "B",
+        "dimension": "验收场景",
+        "impl": null,
+        "auto": null,
+        "accept": 0
+      },
+      {
+        "id": "B31",
+        "stage": "B",
+        "dimension": "验收场景",
+        "impl": null,
+        "auto": null,
+        "accept": 0
+      },
+      {
+        "id": "C01",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "C02",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "C03",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "C04",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "C05",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "C06",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "C07",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 1,
+        "auto": 1,
+        "accept": 0
+      },
+      {
+        "id": "C08",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 0.5,
+        "auto": 0.5,
+        "accept": 0
+      },
+      {
+        "id": "C09",
+        "stage": "C",
+        "dimension": "presence",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "C10",
+        "stage": "C",
+        "dimension": "验收",
+        "impl": null,
+        "auto": null,
+        "accept": 0
+      },
+      {
+        "id": "D01",
+        "stage": "D",
+        "dimension": "语音",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "D02",
+        "stage": "D",
+        "dimension": "语音",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "D03",
+        "stage": "D",
+        "dimension": "语音",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "D04",
+        "stage": "D",
+        "dimension": "验收",
+        "impl": null,
+        "auto": null,
+        "accept": 0
+      },
+      {
+        "id": "E01",
+        "stage": "E",
+        "dimension": "外部工具",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "E02",
+        "stage": "E",
+        "dimension": "外部工具",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "E03",
+        "stage": "E",
+        "dimension": "外部工具",
+        "impl": 0,
+        "auto": 0,
+        "accept": 0
+      },
+      {
+        "id": "E04",
+        "stage": "E",
+        "dimension": "验收",
+        "impl": null,
+        "auto": null,
+        "accept": 0
+      }
+    ],
+    "dimensions": {
+      "B-文字会话": {
+        "items": 9,
+        "impl": 9,
+        "auto": 9,
+        "accept": 0,
+        "acceptDenom": 9
+      },
+      "B-人格": {
+        "items": 4,
+        "impl": 4,
+        "auto": 3.5,
+        "accept": 0,
+        "acceptDenom": 4
+      },
+      "B-记忆": {
+        "items": 6,
+        "impl": 5.5,
+        "auto": 5.5,
+        "accept": 0,
+        "acceptDenom": 6
+      },
+      "B-提醒": {
+        "items": 8,
+        "impl": 8,
+        "auto": 8,
+        "accept": 0,
+        "acceptDenom": 8
+      },
+      "B-可观测": {
+        "items": 2,
+        "impl": 1.5,
+        "auto": 1.5,
+        "accept": 0,
+        "acceptDenom": 2
+      },
+      "C-presence": {
+        "items": 10,
+        "impl": 5.5,
+        "auto": 5.5,
+        "accept": 0,
+        "acceptDenom": 10,
+        "note": "10 条目 = 9 个 C 能力项 + C10 验收场景"
+      },
+      "D-语音": {
+        "items": 4,
+        "impl": 0,
+        "auto": 0,
+        "accept": 0,
+        "acceptDenom": 4,
+        "note": "4 条目 = 3 个 D 能力项 + D04 验收场景"
+      },
+      "E-外部工具": {
+        "items": 4,
+        "impl": 0,
+        "auto": 0,
+        "accept": 0,
+        "acceptDenom": 4,
+        "note": "4 条目 = 3 个 E 能力项 + E04 验收场景"
+      },
+      "B-验收场景": {
+        "items": 2,
+        "impl": null,
+        "auto": null,
+        "accept": 0,
+        "acceptDenom": 2,
+        "note": "B30/B31 两个验收场景"
+      }
+    },
+    "totals": {
+      "impl": 33.5,
+      "auto": 33,
+      "accept": 0,
+      "implPct": 76.14,
+      "autoPct": 75,
+      "acceptCoveragePct": 0,
+      "acceptCoverage": "0/49"
+    },
+    "scopeNote": "B-E 已定义能力清单，不含阶段 A；B 29、C 9、D 3、E 3 共 44 个能力项 + 5 个验收场景；条目大小不同；44 项是初版能力清单，D 只列语音 3 项，图片/文件尚未细化；不是总工时或最终产品完成度。",
+    "acceptanceNote": "0/49 只表示本次未开展/未覆盖真实 QQ 功能验收，不代表真实交付或产品可用度为 0。"
+  },
+  "currentImplementation": {
+    "date": "2026-11-17",
+    "source": "owner session reports; not re-run by this audit session",
+    "baselinePreserved": true,
+    "notRecomputed": true,
+    "platformAcceptance": {
+      "performed": false,
+      "meaning": "0 platform acceptance means not performed, not availability 0"
+    },
+    "tasks": {
+      "T1": {
+        "status": "offline-complete",
+        "tests": "32/32"
+      },
+      "T2": {
+        "status": "offline-complete",
+        "final": 19,
+        "related": 74,
+        "closed": [
+          "stable-persona-json-escaping-measurement",
+          "tool-round-fetch-hard-cap"
+        ]
+      },
+      "S1": {
+        "status": "offline-integrated",
+        "newPass": 36,
+        "flandre": 266,
+        "presenceDefault": "off",
+        "scope": "owner-only",
+        "platformAcceptance": false
+      },
+      "S4": {
+        "status": "offline-complete",
+        "tests": "44/44",
+        "presence": 101,
+        "downtimeNotActive": true
+      },
+      "S7": {
+        "status": "offline-contracts-stubs",
+        "tests": 71,
+        "actualProviders": false,
+        "actualHardware": false,
+        "note": "not original D/E complete"
+      },
+      "S5": {
+        "status": "offline-runner-complete",
+        "b": {
+          "scenarios": 18,
+          "steps": 150
+        },
+        "c": {
+          "scenarios": 6,
+          "steps": 87
+        },
+        "total": {
+          "scenarios": 24,
+          "steps": 237
+        },
+        "defaultSuite": "B",
+        "d": "not-covered"
+      },
+      "S3": {
+        "status": "synthetic-temp-complete",
+        "m0m6m7": "complete",
+        "memory": "120/120",
+        "core": "443/443",
+        "flandre": "266/266",
+        "check": {
+          "pass": 185,
+          "fail": 0,
+          "warn": 18
+        },
+        "evidence": "synthetic temp",
+        "m7": "listed patterns only; not all secrets",
+        "productionData": "unread/unmigrated",
+        "strictReadRisk": "strict read may reject missing fields/unknown layer/legacy v1 rows; compatible read path must remain",
+        "checkFinalQa": {
+          "pass": 195,
+          "fail": 0,
+          "warn": 18
+        }
+      },
+      "S6": {
+        "status": "browser-basic-accepted",
+        "integrated": true,
+        "basicAcceptance": {
+          "url": "http://127.0.0.1:8791",
+          "fakeModel": true,
+          "syntheticTempData": true,
+          "chinesePage": true,
+          "syntheticMessagePreview": true,
+          "disablePersistsAfterRefresh": true,
+          "sensorReconnectsOnReenable": true
+        },
+        "realQq": false,
+        "realModel": false,
+        "browserRestart": false,
+        "longRun": false,
+        "passedFullLaunch": false
+      },
+      "D0E0": {
+        "status": "offline-interfaces-stubs",
+        "actualProviders": false,
+        "actualHardware": false,
+        "note": "not original D/E complete",
+        "c09OwnLife": "conditional-deferred"
+      },
+      "T9": {
+        "status": "not-performed",
+        "platformAcceptance": false,
+        "requires": "recipient/test-content authorization"
+      }
+    },
+    "limits": [
+      "no real QQ platform acceptance; requires recipient/test-content authorization",
+      "S6 only isolated browser basic acceptance; no real QQ/model/browser restart/long-run",
+      "M7 cannot claim all secrets zero persistence; only listed patterns",
+      "real production memory data unread/unmigrated",
+      "strict read compatibility risk on legacy data",
+      "D/E actual providers/hardware not connected",
+      "C09 own-life conditional deferred",
+      "A engineering defaults are not user confirmation"
+    ],
+    "acceptanceReport": "docs/reports/flandre-implementation-acceptance-2026-11-17.md",
+    "finalQa": {
+      "source": "docs/reports/flandre-final-qa-2026-11-17.md",
+      "nodeTests": {
+        "groups": 6,
+        "tests": 749,
+        "pass": 749,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0,
+        "exit": 0
+      },
+      "check": {
+        "pass": 195,
+        "fail": 0,
+        "warn": 18
+      },
+      "runner": {
+        "b": {
+          "scenarios": 18,
+          "steps": 150
+        },
+        "c": {
+          "scenarios": 6,
+          "steps": 87
+        },
+        "total": {
+          "scenarios": 24,
+          "steps": 237
+        },
+        "defaultSuite": "B",
+        "d": "not-covered"
+      },
+      "gitDiffCheck": 0
+    }
+  }
+}
